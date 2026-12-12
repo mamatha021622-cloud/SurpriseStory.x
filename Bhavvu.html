@@ -1,0 +1,398 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Bhavvu 💗</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Georgia, serif;
+    background: linear-gradient(135deg, #fff0f5, #ffe0ec, #fff7fa);
+    color: #8d4565;
+    text-align: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+header {
+    padding: 22px 10px;
+    font-size: 22px;
+    font-weight: bold;
+    position: relative;
+    z-index: 2;
+}
+
+.screen {
+    display: none;
+    min-height: 75vh;
+    padding: 25px 18px 50px;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    animation: fade 0.7s ease;
+}
+
+.screen.active {
+    display: flex;
+}
+
+@keyframes fade {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+    font-size: clamp(30px, 8vw, 45px);
+    margin-bottom: 18px;
+}
+
+h2 {
+    font-size: 27px;
+    margin-bottom: 20px;
+}
+
+p {
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 550px;
+    margin: 10px auto;
+}
+
+button {
+    border: none;
+    background: #e88caf;
+    color: white;
+    padding: 13px 25px;
+    margin: 10px 6px;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px #d98ba555;
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+button.secondary {
+    background: #bd7897;
+}
+
+.heart {
+    position: fixed;
+    top: -30px;
+    z-index: 1;
+    pointer-events: none;
+    animation: fall linear forwards;
+    color: #ed8db4;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.card {
+    background: #ffffffc9;
+    padding: 25px 20px;
+    border-radius: 25px;
+    max-width: 600px;
+    width: 100%;
+    box-shadow: 0 8px 30px #d98ba533;
+    margin: 15px auto;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    max-width: 550px;
+    width: 100%;
+    margin: 15px auto;
+}
+
+.gallery img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 17px;
+    cursor: pointer;
+    border: 3px solid white;
+    box-shadow: 0 4px 12px #d98ba533;
+}
+
+#viewer {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    background: #3b1728eF;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+#viewer img {
+    max-width: 95%;
+    max-height: 75vh;
+    border-radius: 15px;
+}
+
+#viewer button {
+    position: absolute;
+    top: 20px;
+    right: 15px;
+}
+
+.navigation {
+    margin-top: 20px;
+}
+
+footer {
+    padding: 20px;
+    font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<header>♡ A Little Birthday Surprise ♡</header>
+
+<audio id="music" loop preload="auto">
+    <source src="Jashn E Bahara Instrumental.mp3" type="audio/mpeg">
+</audio>
+
+<!-- SCREEN 1 -->
+<section class="screen active" id="screen0">
+    <div class="card">
+        <div style="font-size:55px;">🎀</div>
+        <h1>Happy Birthday<br>Bhavvuuu! 💗</h1>
+        <p>Someone special has prepared a little surprise just for you.</p>
+        <p>Are you ready?</p>
+        <button type="button" onclick="openSurprise()">Tap to Open Your Surprise 💗</button>
+    </div>
+</section>
+
+<!-- SCREEN 2 -->
+<section class="screen" id="screen1">
+    <div class="card">
+        <div style="font-size:50px;">💞</div>
+        <h1>Hey Bhavvu!</h1>
+        <p>Today is all about celebrating YOU!</p>
+        <p>Some friendships make ordinary days extraordinary.</p>
+        <p>And ours deserves a little celebration. 🥹</p>
+        <div class="navigation">
+            <button onclick="nextScreen(2)">Next 💗</button>
+        </div>
+    </div>
+</section>
+
+<!-- SCREEN 3 -->
+<section class="screen" id="screen2">
+    <div class="card">
+        <h2>Our Little Memories 📸</h2>
+        <p>Every picture has a story, and every memory is special.</p>
+
+        <div class="gallery">
+            <img src="IMG_20261212_060338_838.jpg" alt="Memory 1" onclick="viewImage(this.src)">
+            <img src="IMG_20261212_060349_498.jpg" alt="Memory 2" onclick="viewImage(this.src)">
+            <img src="IMG_20261212_060341_095.jpg" alt="Memory 3" onclick="viewImage(this.src)">
+            <img src="IMG_20261212_075113_214.jpg" alt="Memory 4" onclick="viewImage(this.src)">
+            <img src="IMG_20261212_060333_863.jpg" alt="Memory 5" onclick="viewImage(this.src)">
+        </div>
+
+        <div class="navigation">
+            <button class="secondary" onclick="nextScreen(1)">Back</button>
+            <button onclick="nextScreen(3)">Next 💗</button>
+        </div>
+    </div>
+</section>
+
+<!-- SCREEN 4 -->
+<section class="screen" id="screen3">
+    <div class="card">
+        <div style="font-size:45px;">💌</div>
+        <h2>A Little Letter For You</h2>
+
+        <p>
+            Happy Birthday, Bhavvuuu! 🎂💗
+            <br><br>
+            Some people enter our lives and make ordinary moments unforgettable.
+            You're one of those people!
+            <br><br>
+            From silly conversations to endless laughs, from little fights to countless memories, every moment with you is special.
+            <br><br>
+            No matter where life takes us, I hope our friendship always stays this beautiful.
+            May your days be filled with happiness, your dreams come true, and your heart always find reasons to smile.
+            <br><br>
+            You deserve all the love, laughter and beautiful things this world has to offer.
+            <br><br>
+            Stay crazy, stay happy, and never stop being the amazing person you are!
+            <br><br>
+            Lots of love,<br>
+            Your Mammu 🫶🏻
+            <br><br>
+            Forever your crime partner! 💕
+        </p>
+
+        <div class="navigation">
+            <button class="secondary" onclick="nextScreen(2)">Back</button>
+            <button onclick="nextScreen(4)">Next 💗</button>
+        </div>
+    </div>
+</section>
+
+<!-- SCREEN 5 -->
+<section class="screen" id="screen4">
+    <div class="card">
+        <div style="font-size:65px;">🎂💗</div>
+        <h1>Happy Birthday, Bhavvu!</h1>
+        <p>
+            May this new year of your life bring endless happiness,
+            beautiful surprises, unforgettable memories and everything
+            your heart wishes for.
+        </p>
+        <p>Keep shining, keep smiling and keep being YOU!</p>
+        <h2>With lots of love,<br>Mammu 💕</h2>
+
+        <button onclick="replaySurprise()">Replay Surprise ↻</button>
+        <div class="navigation">
+            <button class="secondary" onclick="nextScreen(3)">Back</button>
+        </div>
+    </div>
+</section>
+
+<!-- IMAGE VIEWER -->
+<div id="viewer">
+    <button onclick="closeImage()">✕ Close</button>
+    <img id="largeImage" src="" alt="Enlarged memory">
+</div>
+
+<div style="position:fixed;bottom:12px;right:12px;z-index:5;">
+    <button id="musicButton" onclick="toggleMusic()">♫ Pause Music</button>
+</div>
+
+<footer>Made with love by Mammu 💗</footer>
+
+<script>
+let currentScreen = 0;
+const totalScreens = 5;
+
+function showScreen(number) {
+    document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.remove("active");
+    });
+
+    const target = document.getElementById("screen" + number);
+
+    if (target) {
+        target.classList.add("active");
+        currentScreen = number;
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+}
+
+function openSurprise() {
+    const music = document.getElementById("music");
+
+    // Show the surprise even if music cannot play
+    showScreen(1);
+
+    if (music) {
+        music.currentTime = 0;
+        music.play().then(() => {
+            updateMusicButton();
+        }).catch(() => {
+            updateMusicButton();
+        });
+    }
+}
+
+function nextScreen(number) {
+    if (number >= 0 && number < totalScreens) {
+        showScreen(number);
+    }
+}
+
+function toggleMusic() {
+    const music = document.getElementById("music");
+
+    if (music.paused) {
+        music.play().then(updateMusicButton).catch(() => {
+            alert("Please check that the music file is uploaded.");
+        });
+    } else {
+        music.pause();
+        updateMusicButton();
+    }
+}
+
+function updateMusicButton() {
+    const music = document.getElementById("music");
+    const button = document.getElementById("musicButton");
+
+    button.textContent = music.paused ? "♫ Play Music" : "♫ Pause Music";
+}
+
+function replaySurprise() {
+    const music = document.getElementById("music");
+
+    showScreen(0);
+
+    music.pause();
+    music.currentTime = 0;
+
+    updateMusicButton();
+}
+
+function viewImage(source) {
+    const viewer = document.getElementById("viewer");
+    const largeImage = document.getElementById("largeImage");
+
+    largeImage.src = source;
+    viewer.style.display = "flex";
+}
+
+function closeImage() {
+    document.getElementById("viewer").style.display = "none";
+    document.getElementById("largeImage").src = "";
+}
+
+// Falling pink hearts throughout the surprise
+function createHeart() {
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+    heart.textContent = ["💗", "💕", "♡", "💖"][Math.floor(Math.random() * 4)];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (14 + Math.random() * 20) + "px";
+    heart.style.animationDuration = (4 + Math.random() * 5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 10000);
+}
+
+setInterval(createHeart, 350);
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        closeImage();
+    }
+});
+</script>
+
+</body>
+</html>
