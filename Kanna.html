@@ -3,69 +3,99 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#9f1239">
+<meta name="theme-color" content="#210b18">
 <title>For Kanna ❤️</title>
 <style>
-:root{--rose:#be123c;--pink:#f9a8d4;--cream:#fff7f8;--ink:#641b35}
+:root{--rose:#f6a9bd;--pink:#ffd8e2;--wine:#4b102c;--ink:#170812}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:radial-gradient(circle at top,#ffe4ec,#ffc4d6 48%,#9f1239 120%);overflow-x:hidden}
-main{width:min(92%,680px);margin:28px auto 50px;position:relative;z-index:1}
-.panel{background:rgba(255,250,251,.94);border:1px solid rgba(255,255,255,.8);border-radius:26px;padding:clamp(22px,5vw,42px);box-shadow:0 18px 55px #641b3530;text-align:center}
-.eyebrow{letter-spacing:.22em;text-transform:uppercase;font:11px Arial,sans-serif;color:#a33b5d}
-h1{font-size:clamp(38px,9vw,66px);margin:12px 0;color:#a30f43;font-weight:normal}
-h2{font-size:27px;font-weight:normal;color:#a30f43;margin:8px 0 18px}
-p{font-size:17px;line-height:1.75}
-.heart{color:#d51b59}
-button,.file-label{border:0;border-radius:999px;padding:13px 22px;background:linear-gradient(120deg,#be123c,#e84c83);color:white;font-size:15px;cursor:pointer;box-shadow:0 7px 18px #be123c35;margin:7px}
-button.secondary{background:#fff;color:#a30f43;border:1px solid #ed9ab7;box-shadow:none}
-button:focus-visible,.file-label:focus-within{outline:3px solid #641b35;outline-offset:3px}
-.hidden{display:none}
-.photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0}
-.photo-slot{min-height:145px;border:1.5px dashed #e49ab4;border-radius:17px;background:linear-gradient(145deg,#fff1f5,#ffe0e9);display:flex;align-items:center;justify-content:center;color:#a65a73;font:13px Arial,sans-serif;padding:12px}
-.letter{text-align:left;background:#fff4f7;border-left:3px solid #d94b7a;padding:20px;border-radius:12px;white-space:pre-line}
-.controls{margin-top:18px}
-input[type=file]{display:none}
-footer{font:12px Arial,sans-serif;color:#fff4f7;text-align:center;margin-top:18px}
-.float-heart{position:fixed;bottom:-30px;color:#fff;opacity:.7;pointer-events:none;animation:rise linear infinite;z-index:0}
-@keyframes rise{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
-@media(max-width:430px){.photo-grid{grid-template-columns:1fr 1fr}.photo-slot{min-height:115px}}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,#692342 0%,#2a0d1d 48%,#12070e 100%);color:#fff5f7;font-family:Georgia,'Times New Roman',serif;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:radial-gradient(#fff 0.7px,transparent .7px);background-size:31px 31px;z-index:0}
+#rain{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+.fall{position:absolute;top:-45px;animation:fall linear forwards;opacity:.85;filter:drop-shadow(0 0 7px #ff9fbd)}
+@keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(540deg);opacity:.1}}
+main{position:relative;z-index:1}
+.screen{min-height:100svh;display:none;align-items:center;justify-content:center;padding:34px 18px;text-align:center}
+.screen.active{display:flex;animation:appear 1s ease both}
+@keyframes appear{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.panel{width:min(100%,680px);padding:clamp(28px,6vw,58px) clamp(20px,6vw,60px);border:1px solid #f5b5c866;border-radius:28px;background:linear-gradient(145deg,#ffffff12,#ffffff05);box-shadow:0 25px 90px #08020888,inset 0 1px #ffffff20;backdrop-filter:blur(8px)}
+.eyebrow{font:11px/1.5 Arial,sans-serif;letter-spacing:.35em;text-transform:uppercase;color:#f7b9ca}
+h1{font-size:clamp(37px,8vw,70px);line-height:1.05;margin:18px 0;color:#ffe2e9;font-weight:normal;text-shadow:0 0 30px #f78cac55}
+h2{font-size:clamp(29px,6vw,46px);font-weight:normal;color:#ffe1e9;margin:0 0 20px}
+p{font-size:clamp(16px,2.5vw,19px);line-height:1.85;color:#f6dce4}
+.intro{max-width:480px;margin:20px auto 28px}
+button{border:0;border-radius:999px;padding:15px 29px;background:linear-gradient(110deg,#f8b4c8,#e77c9f);color:#421126;font: bold 12px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;box-shadow:0 8px 30px #e77c9f44;cursor:pointer;transition:.25s}
+button:hover{transform:translateY(-2px);box-shadow:0 12px 35px #e77c9f66}
+button:focus-visible{outline:2px solid white;outline-offset:4px}
+button.secondary{background:transparent;border:1px solid #f3b1c7;color:#ffe1e9;box-shadow:none}
+.ornament{font-size:24px;color:#f5a9bf;letter-spacing:.5em;margin:8px 0 20px}
+.count{font-size:clamp(100px,25vw,170px);line-height:1;color:#ffe0e9;text-shadow:0 0 40px #ff80a8;animation:pulse .8s ease-in-out infinite alternate}
+@keyframes pulse{to{transform:scale(1.07);text-shadow:0 0 65px #ff80a8}}
+.reveal h1{font-size:clamp(42px,10vw,88px);letter-spacing:.02em}
+.subline{font-style:italic;color:#f8c8d5}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:28px 0}
+.photo{aspect-ratio:4/5;border:1px dashed #f4a9c288;border-radius:17px;background:linear-gradient(145deg,#ffffff12,#ffffff04);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#f2b7c9;font:11px Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.photo span{font-size:27px;opacity:.8}
+.letter{text-align:left;white-space:pre-line;max-width:540px;margin:0 auto 30px;font-size:clamp(15px,2.3vw,18px);line-height:1.95;color:#ffe8ee}
+.signature{text-align:center;font-style:italic;color:#f4b6c8;margin-top:24px}
+.small{font:11px Arial,sans-serif;letter-spacing:.12em;color:#dca9b8;margin-top:22px}
+.navrow{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:25px}
+@media(max-width:430px){.panel{border-radius:22px}.gallery{gap:10px}.photo{font-size:9px}}
 </style>
 </head>
 <body>
+<div id="rain" aria-hidden="true"></div>
 <main>
-  <section class="panel" id="welcome">
-    <div class="eyebrow">A little birthday surprise</div>
-    <h1>For Kanna <span class="heart">♥</span></h1>
-    <p>Some days deserve a little extra love.<br>This one is for you.</p>
-    <button id="openBtn">Open your surprise ♥</button>
-    <div class="controls">
-      <label class="file-label" for="songFile">Choose birthday song</label>
-      <input id="songFile" type="file" accept="audio/*">
-      <audio id="song" controls class="hidden" style="width:100%;margin-top:12px"></audio>
-      <p style="font:12px Arial,sans-serif;color:#956071">Music is optional. Choose an audio file from your device.</p>
-    </div>
-  </section>
-
-  <section class="panel hidden" id="story" style="margin-top:18px">
-    <div class="eyebrow">December 16</div>
-    <h2>Happy Birthday, Kanna! <span class="heart">♥</span></h2>
-    <p>Today, this little space is just for you.</p>
-    <h2 style="margin-top:28px">A few memories</h2>
-    <p style="font:13px Arial,sans-serif;color:#956071">Your photo spaces are intentionally empty for now.</p>
-    <div class="photo-grid" aria-label="Empty photo spaces">
-      <div class="photo-slot">Photo space 1</div>
-      <div class="photo-slot">Photo space 2</div>
-      <div class="photo-slot">Photo space 3</div>
-      <div class="photo-slot">Photo space 4</div>
-    </div>
-    <button id="letterBtn">Read my message ♥</button>
-    <div id="letterArea" class="hidden" style="margin-top:22px">
-      <h2>A little note for you</h2>
-      <div class="letter">Happy Birthday, Kanna! ❤️🎂
+<section class="screen active" id="welcome">
+ <div class="panel">
+  <div class="eyebrow">A little something, made with care</div>
+  <div class="ornament">✦ ♡ ✦</div>
+  <h1>Hey, Kanna...</h1>
+  <p class="intro">I've made something for you, with lots of affection and care.<br><br>I don't know if this is special enough, but I truly hope you like it. ❤️<br><br>Today, this little surprise is all yours.</p>
+  <button id="start">Start the Surprise</button>
+  <div class="small">MADE WITH AFFECTION · JUST FOR YOU</div>
+ </div>
+</section>
+<section class="screen" id="countdown">
+ <div class="panel">
+  <div class="eyebrow">A moment just for you</div>
+  <div class="count" id="count">1</div>
+  <p class="subline">Get ready, Kanna...</p>
+ </div>
+</section>
+<section class="screen reveal" id="birthday">
+ <div class="panel">
+  <div class="ornament">✦ ♡ ✦</div>
+  <div class="eyebrow">Today is all about you</div>
+  <h1>HAPPY BIRTHDAY<br>KANNA ❤️</h1>
+  <p class="subline">May your day be as wonderful as you are.</p>
+  <div class="navrow"><button id="toPhotos">Continue</button></div>
+  <div class="small">A LITTLE SURPRISE, WITH LOTS OF GOOD WISHES</div>
+ </div>
+</section>
+<section class="screen" id="photos">
+ <div class="panel">
+  <div class="eyebrow">A few moments to remember</div>
+  <h2>Little Gallery</h2>
+  <p class="subline">A space for your favourite memories.</p>
+  <div class="gallery">
+   <div class="photo"><span>♡</span>Photo will be added</div>
+   <div class="photo"><span>✦</span>Photo will be added</div>
+   <div class="photo"><span>♡</span>Photo will be added</div>
+   <div class="photo"><span>✦</span>Photo will be added</div>
+  </div>
+  <button id="toLetter">Read Your Birthday Letter</button>
+ </div>
+</section>
+<section class="screen" id="letter">
+ <div class="panel">
+  <div class="eyebrow">A few words from the heart</div>
+  <h2>For You, Kanna ❤️</h2>
+  <div class="letter">Happy Birthday, Kanna! ❤️🎂
 
 Some feelings are difficult to put into words. No matter how much time passes or how things change, you will always hold a special place in my heart.
 
-Some people become beautiful memories, while some remain special feelings that time cannot easily change. You're one of those people.
+Some people become beautiful memories, while some remain special feelings that time cannot easily change. You're one of those people for me. ❤️
 
 Don't worry, Kanna. I'll always be there for you. Whenever you feel like coming back, you can. No matter how much time has passed, I'll welcome you with the same affection, care and warmth as always.
 
@@ -75,38 +105,48 @@ Enjoy your life, Kanna. I'll always keep you in my prayers. May every year bring
 
 Even from a distance, I'll be wishing you the best. I hope life gives you a thousand reasons to smile and everything your heart wishes for.
 
-Take care of yourself. Keep smiling and never stop chasing your dreams. You deserve beautiful things in life. ❤️
-
-With the same affection, countless prayers and lots of good wishes. ❤️</div>
-    </div>
-    <button class="secondary" id="backBtn">Back to beginning</button>
-  </section>
-  <footer>Made with care · A birthday wish for Kanna</footer>
+Take care of yourself. Keep smiling and never stop chasing your dreams. You deserve beautiful things in life. ❤️</div>
+  <div class="signature">With the same affection, countless prayers and lots of good wishes. ❤️</div>
+  <div class="navrow"><button id="toEnd">One Last Thing</button></div>
+ </div>
+</section>
+<section class="screen" id="end">
+ <div class="panel">
+  <div class="ornament">♡ ✦ ♡</div>
+  <div class="eyebrow">Until another beautiful day</div>
+  <h1>Stay Happy,<br>Kanna ❤️</h1>
+  <p class="intro">Take care of yourself, keep smiling, and may life always be kind to you.</p>
+  <button class="secondary" id="again">Replay the Surprise</button>
+  <div class="small">ENDLESS GOOD WISHES · ALWAYS</div>
+ </div>
+</section>
 </main>
 <script>
-const welcome=document.getElementById('welcome');
-const story=document.getElementById('story');
-document.getElementById('openBtn').addEventListener('click',()=>{
-  welcome.classList.add('hidden'); story.classList.remove('hidden'); window.scrollTo({top:0,behavior:'smooth'});
-});
-document.getElementById('letterBtn').addEventListener('click',()=>{
-  const area=document.getElementById('letterArea'); area.classList.toggle('hidden');
-  document.getElementById('letterBtn').textContent=area.classList.contains('hidden')?'Read my message ♥':'Hide my message';
-});
-document.getElementById('backBtn').addEventListener('click',()=>{
-  story.classList.add('hidden'); welcome.classList.remove('hidden'); window.scrollTo({top:0,behavior:'smooth'});
-});
-document.getElementById('songFile').addEventListener('change',event=>{
-  const file=event.target.files[0]; if(!file)return;
-  const audio=document.getElementById('song'); audio.src=URL.createObjectURL(file);
-  audio.classList.remove('hidden'); audio.play().catch(()=>{});
-});
-for(let i=0;i<15;i++){
-  const el=document.createElement('span'); el.className='float-heart'; el.textContent='♥';
-  el.style.left=(Math.random()*100)+'vw'; el.style.animationDuration=(7+Math.random()*9)+'s';
-  el.style.animationDelay=(-Math.random()*12)+'s'; el.style.fontSize=(12+Math.random()*18)+'px';
-  document.body.appendChild(el);
+const screens=[...document.querySelectorAll('.screen')];
+function show(id){screens.forEach(s=>s.classList.toggle('active',s.id===id));window.scrollTo({top:0,behavior:'smooth'});}
+const rain=document.getElementById('rain');
+let rainTimer=null;
+function startRain(){
+ if(rainTimer)return;
+ const symbols=['🌹','♡','♥','✿'];
+ rainTimer=setInterval(()=>{
+  const el=document.createElement('span');el.className='fall';
+  el.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+  el.style.left=Math.random()*100+'vw';
+  el.style.fontSize=(12+Math.random()*17)+'px';
+  el.style.setProperty('--drift',(Math.random()*150-75)+'px');
+  el.style.animationDuration=(7+Math.random()*6)+'s';
+  rain.appendChild(el);setTimeout(()=>el.remove(),14000);
+ },330);
 }
+document.getElementById('start').addEventListener('click',()=>{
+ show('countdown');let n=1;const node=document.getElementById('count');node.textContent=n;
+ const tick=setInterval(()=>{n++;if(n<=3){node.textContent=n;}else{clearInterval(tick);show('birthday');startRain();}},1000);
+});
+document.getElementById('toPhotos').onclick=()=>show('photos');
+document.getElementById('toLetter').onclick=()=>show('letter');
+document.getElementById('toEnd').onclick=()=>show('end');
+document.getElementById('again').onclick=()=>{rainTimer&&clearInterval(rainTimer);rainTimer=null;rain.innerHTML='';show('welcome');};
 </script>
 </body>
 </html>
