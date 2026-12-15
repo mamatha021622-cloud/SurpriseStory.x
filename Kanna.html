@@ -710,4 +710,67 @@ function openMemory(index) {
     const angle = Math.random() * Math.PI * 2;
     const distance = 45 + Math.random() * 110;
 
-    particle.an
+    
+    particle.animate([
+      { transform: 'translate(-50%,-50%) scale(.4)', opacity: 1 },
+      {
+        transform: `translate(${Math.cos(angle) * distance}px, ${Math.sin(angle) * distance}px) scale(1.4)`,
+        opacity: 0
+      }
+    ], { duration: 850, easing: 'ease-out' });
+
+    setTimeout(() => particle.remove(), 900);
+  }
+
+  document.getElementById('memoryPhoto').src = memories[index].photo;
+  document.getElementById('memoryMessage').textContent = memories[index].message;
+  document.getElementById('memoryCounter').textContent =
+    'MEMORY ' + (index + 1) + ' • ' + discovered.size + ' OF 5 DISCOVERED';
+
+  memoryDisplay.style.display = 'block';
+  memoryDisplay.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+  document.getElementById('starProgress').textContent =
+    discovered.size + ' OF 5 STARS DISCOVERED';
+
+  if (discovered.size === 5) {
+    const letterButton = document.getElementById('letterButton');
+    letterButton.disabled = false;
+    letterButton.style.opacity = '1';
+    letterButton.style.cursor = 'pointer';
+  }
+}
+
+/* REPLAY */
+function replaySurprise() {
+  if (countdownTimer) clearInterval(countdownTimer);
+
+  music.pause();
+  voice.pause();
+  music.currentTime = 0;
+  voice.currentTime = 0;
+
+  discovered.clear();
+
+  for (let i = 0; i < 5; i++) {
+    const star = document.getElementById('star' + i);
+    star.disabled = false;
+    star.classList.remove('opened');
+    star.querySelector('.star-icon').textContent = i % 2 === 0 ? '✧' : '✦';
+  }
+
+  memoryDisplay.style.display = 'none';
+  document.getElementById('starProgress').textContent = '0 OF 5 STARS DISCOVERED';
+
+  const letterButton = document.getElementById('letterButton');
+  letterButton.disabled = true;
+  letterButton.style.opacity = '.4';
+  letterButton.style.cursor = 'not-allowed';
+
+  audioHelp.style.display = 'none';
+  showScreen('opening');
+}
+</script>
+
+</body>
+</html>
