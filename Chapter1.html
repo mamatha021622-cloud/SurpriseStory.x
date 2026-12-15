@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#24142f">
+<title>A Thousand Little Moments ♡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#f5c8df;--rose:#eaa8c8;--lavender:#c9b4ed;--pearl:#fff5fb;--gold:#f4d9b0;--dark:#170f24;--glass:rgba(54,31,63,.72)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{min-height:100vh;overflow-x:hidden;color:var(--pearl);background:radial-gradient(ellipse at 15% 20%,#593653 0%,transparent 42%),radial-gradient(ellipse at 85% 75%,#493052 0%,transparent 42%),linear-gradient(145deg,#170f24,#30203a 52%,#160f23);font-family:'Cormorant Garamond',serif}
+#sky,#petals,#butterflies{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#sky{z-index:0}#petals{z-index:4}#butterflies{z-index:3}
+.star{position:absolute;border-radius:50%;background:#fff;box-shadow:0 0 8px #fff,0 0 15px #eebbe0;animation:twinkle var(--duration) ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.15;transform:scale(.5)}to{opacity:1;transform:scale(1.5)}}
+.petal{position:absolute;top:-35px;color:#f6bcd8;font-size:19px;opacity:.8;animation:falling linear forwards;filter:drop-shadow(0 0 7px #ed9fc8)}
+@keyframes falling{0%{transform:translate(0,-5vh) rotate(0);opacity:0}10%{opacity:.9}100%{transform:translate(var(--drift),110vh) rotate(550deg);opacity:0}}
+.butterfly{position:absolute;font-size:23px;filter:drop-shadow(0 0 10px #f4b7e2);animation:flutter 13s ease-in-out infinite;opacity:.65}
+@keyframes flutter{0%{transform:translate(0,0) rotate(-10deg)}25%{transform:translate(70px,-45px) rotate(12deg)}50%{transform:translate(120px,30px) rotate(-12deg)}75%{transform:translate(40px,65px) rotate(10deg)}100%{transform:translate(0,0) rotate(-10deg)}}
+main{min-height:100vh;position:relative;z-index:2;display:flex;align-items:center;justify-content:center;padding:75px 18px 45px}
+.screen{width:100%;max-width:900px;margin:auto;text-align:center;animation:screenEnter 1s ease both}
+.hidden{display:none!important}
+@keyframes screenEnter{from{opacity:0;transform:translateY(25px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.eyebrow{color:#f3c6e0;text-transform:uppercase;letter-spacing:5px;font-size:12px}
+.script{font-family:'Great Vibes',cursive;font-weight:400;color:#ffe3f1;text-shadow:0 0 25px rgba(255,178,220,.5)}
+.serif{font-family:'Playfair Display',serif}
+.line{width:130px;height:1px;background:linear-gradient(90deg,transparent,#f4c7e1,#f4d9b0,transparent);margin:25px auto}
+.small-note{color:#d9c2df;font-size:17px;letter-spacing:1px;line-height:1.8}
+.primary{position:relative;overflow:hidden;border:1px solid rgba(255,224,244,.7);border-radius:50px;padding:14px 30px;background:linear-gradient(120deg,#a95e91,#79518d,#b77da8);color:white;font-family:'Playfair Display',serif;font-size:14px;letter-spacing:1px;cursor:pointer;box-shadow:0 0 25px rgba(226,148,200,.3);transition:.35s}
+.primary:hover{transform:translateY(-4px);box-shadow:0 0 35px rgba(255,181,223,.6)}
+.primary::after{content:"";position:absolute;top:-50%;left:-100%;width:55%;height:200%;background:rgba(255,255,255,.2);transform:rotate(25deg);transition:.7s}
+.primary:hover::after{left:150%}
+#musicControl{position:fixed;top:17px;right:16px;z-index:10;display:none;border:1px solid rgba(255,224,244,.45);background:rgba(51,32,62,.85);color:#ffe6f5;border-radius:30px;padding:10px 16px;font-family:'Playfair Display',serif;cursor:pointer;backdrop-filter:blur(10px)}
+.welcome-symbol{width:150px;height:150px;margin:35px auto 25px;border-radius:50%;display:grid;place-items:center;font-size:68px;color:#ffe2f1;border:1px solid rgba(255,221,240,.7);background:radial-gradient(circle,rgba(255,210,235,.25),transparent 68%),rgba(118,73,117,.2);box-shadow:0 0 30px #c77cae,inset 0 0 30px rgba(255,255,255,.12);animation:floatBook 4s ease-in-out infinite}
+@keyframes floatBook{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-14px) rotate(3deg)}}
+.main-title{font-size:clamp(60px,11vw,112px);line-height:1.05;margin:20px 0}
+.subtitle{color:#f0d8e9;font-family:'Playfair Display',serif;font-size:clamp(14px,3vw,19px);line-height:1.9}
+.cover{max-width:680px;margin:auto;padding:55px 25px;border:1px solid rgba(255,221,240,.42);border-radius:28px;background:radial-gradient(circle at 50% 0%,rgba(225,151,199,.25),transparent 55%),var(--glass);backdrop-filter:blur(16px);box-shadow:0 0 70px rgba(208,129,185,.16),inset 0 0 35px rgba(255,255,255,.04);position:relative}
+.cover::before,.cover::after{content:"✧";position:absolute;color:#f8d4e8;font-size:30px}
+.cover::before{top:18px;left:22px}.cover::after{bottom:18px;right:22px}
+.chapter-script{font-size:clamp(58px,10vw,92px);margin:24px 0}
+.cover-icon{font-size:48px;color:#f6c6df;filter:drop-shadow(0 0 15px #eaa8c8)}
+.memory-top{margin-bottom:24px}
+.chapter-tag{font-size:11px;letter-spacing:4px;color:#f2c8e1;text-transform:uppercase}
+.memory-heading{font-size:clamp(34px,7vw,57px);font-weight:400;margin-top:12px;line-height:1.2}
+.memory-date{color:#e6b9d7;font-size:16px;letter-spacing:2px;margin-top:12px}
+.memory-stage{position:relative;padding:15px;max-width:800px;margin:auto;perspective:1000px}
+.memory-card{position:relative;text-align:left;padding:clamp(28px,6vw,55px);border-radius:25px;border:1px solid rgba(255,225,242,.55);background:radial-gradient(circle at 90% 5%,rgba(241,175,213,.16),transparent 35%),linear-gradient(145deg,rgba(77,47,79,.96),rgba(37,25,51,.97));box-shadow:0 20px 65px rgba(0,0,0,.28),0 0 35px rgba(226,149,194,.18),inset 0 0 30px rgba(255,255,255,.035);min-height:350px;animation:floatCard 5s ease-in-out infinite;transform-style:preserve-3d}
+@keyframes floatCard{0%,100%{transform:translateY(0) rotateX(0)}50%{transform:translateY(-7px) rotateX(1deg)}}
+.memory-card::before{content:"❀";position:absolute;top:18px;right:24px;font-size:30px;color:#f2c4de;opacity:.8}
+.memory-card::after{content:"";position:absolute;left:25px;right:25px;bottom:18px;height:1px;background:linear-gradient(90deg,transparent,rgba(245,194,222,.5),transparent)}
+.memory-text{color:#fff0f8;font-size:clamp(19px,3.3vw,23px);line-height:1.9;position:relative;z-index:1}
+.memory-text p{margin-bottom:17px}
+.memory-text .special{color:#ffd4e9;font-style:italic;text-shadow:0 0 10px rgba(245,174,214,.3)}
+.memory-text .quote{display:block;text-align:center;color:#ffdbed;font-family:'Great Vibes',cursive;font-size:32px;line-height:1.4;margin:20px 0}
+.memory-bottom{text-align:right;color:#d9afd0;margin-top:25px;letter-spacing:2px;font-size:13px}
+.navigation{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:14px;margin-top:30px}
+.nav{padding:11px 22px;border-radius:30px;color:#ffe7f5;background:rgba(102,65,105,.75);border:1px solid rgba(255,221,240,.45);font-family:'Playfair Display',serif;cursor:pointer;transition:.3s}
+.nav:hover{background:#a56b9c;box-shadow:0 0 20px #d68dbd}
+.nav:disabled{opacity:.3;cursor:not-allowed}
+.page-count{color:#f4d4e9;letter-spacing:3px;font-size:15px;min-width:85px}
+.progress{width:min(300px,80%);height:3px;background:rgba(255,255,255,.16);border-radius:10px;margin:22px auto;overflow:hidden}
+.progress-fill{width:0;height:100%;background:linear-gradient(90deg,#d58ab9,#ffe0f0,#e5c0f1);box-shadow:0 0 10px #e7a9d0;transition:width .5s ease}
+.footer{color:#c7a9c9;letter-spacing:3px;font-size:11px;margin-top:30px}
+.memory-card.leaving{animation:floatAway .35s ease forwards}
+@keyframes floatAway{to{opacity:0;transform:translateY(-35px) scale(.97)}}
+.memory-card.entering{animation:floatInto .75s cubic-bezier(.2,.8,.2,1) both}
+@keyframes floatInto{from{opacity:0;transform:translateY(45px) scale(.94) rotateX(-4deg)}to{opacity:1;transform:translateY(0) scale(1) rotateX(0)}}
+.ending-heart{font-size:65px;color:#f8cce4;text-shadow:0 0 30px #e8a5ce;animation:heartbeat 2s ease-in-out infinite}
+@keyframes heartbeat{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+@media(max-width:520px){main{padding:75px 12px 35px}.memory-stage{padding:5px}.memory-card{min-height:360px;padding:30px 23px}.navigation{gap:8px}.nav{padding:10px 16px;font-size:12px}}
+</style>
+</head>
+<body>
+<div id="sky"></div><div id="petals"></div><div id="butterflies"></div>
+<audio id="music" loop preload="none"><source src="Snehithane instrumental cover 128KBPS.mp3" type="audio/mpeg"></audio>
+<button id="musicControl" type="button" onclick="toggleMusic()">♫ Pause Music</button>
+<main>
+<section class="screen" id="welcome">
+  <div class="eyebrow">A little world made of memories</div>
+  <div class="welcome-symbol">♡</div>
+  <h1 class="script main-title">A Thousand<br>Little Moments</h1>
+  <div class="line"></div>
+  <p class="subtitle">Some stories are written in books.<br>Ours is written in memories.</p>
+  <div class="line"></div>
+  <button class="primary" type="button" onclick="showChapter()">Step Into Our Story ✧</button>
+  <div class="footer">MADE OF MEMORIES · MADE WITH LOVE</div>
+</section>
+<section class="screen hidden" id="chapter">
+  <div class="cover">
+    <div class="eyebrow">The first chapter of our story</div>
+    <div class="cover-icon">❀</div>
+    <h2 class="script chapter-script">Our School Days</h2>
+    <div class="line"></div>
+    <p class="small-note">August 28, 2015<br><br>Kanna, let's turn back the pages<br>to where everything began.</p>
+    <div class="line"></div>
+    <button class="primary" type="button" onclick="openChapter()">Open the Memory Book ♡</button>
+  </div>
+</section>
+<section class="screen hidden" id="book">
+  <div class="memory-top">
+    <div class="chapter-tag">Chapter One · Our School Days</div>
+    <h2 class="script memory-heading" id="memoryTitle"></h2>
+    <div class="memory-date" id="memoryDate"></div>
+  </div>
+  <div class="memory-stage"><article class="memory-card" id="memoryCard"><div class="memory-text" id="memoryText"></div><div class="memory-bottom" id="memoryBottom"></div></article></div>
+  <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="navigation">
+    <button class="nav" id="prev" type="button" onclick="changePage(-1)">← Previous</button>
+    <span class="page-count" id="pageCount">01 / 09</span>
+    <button class="nav" id="next" type="button" onclick="changePage(1)">Next →</button>
+  </div>
+  <div class="footer">EVERY PAGE HOLDS A LITTLE PIECE OF US ✧</div>
+</section>
+<section class="screen hidden" id="ending">
+  <div class="cover">
+    <div class="ending-heart">♡</div>
+    <div class="eyebrow">End of Chapter One</div>
+    <h2 class="script chapter-script">To Be Continued...</h2>
+    <div class="line"></div>
+    <p class="small-note">Kanna, this isn't the end of our story.<br>There's still another chapter waiting.<br>And I'll tell you about that in the next chapter.<br>Because our story didn't end when school ended.</p>
+    <div class="line"></div><div class="footer">A THOUSAND LITTLE MOMENTS</div>
+  </div>
+</section>
+</main>
+<script>
+"use strict";
+
+/* BACKGROUND EFFECTS */
+const sky = document.getElementById("sky");
+for (let i = 0; i < 130; i++) {
+  const star = document.createElement("span");
+  star.className = "star";
+  const size = 1 + Math.random() * 2.5;
+  star.style.width = size + "px";
+  star.style.height = size + "px";
+  star.style.left = Math.random() * 100 + "%";
+  star.style.top = Math.random() * 100 + "%";
+  star.style.setProperty("--duration", (2 + Math.random() * 4) + "s");
+  sky.appendChild(star);
+}
+const butterflyArea = document.getElementById("butterflies");
+["🦋", "✧", "🦋"].forEach((symbol, i) => {
+  const butterfly = document.createElement("div");
+  butterfly.className = "butterfly";
+  butterfly.textContent = symbol;
+  butterfly.style.left = (10 + i * 30) + "%";
+  butterfly.style.top = (20 + i * 17) + "%";
+  butterfly.style.animationDelay = (i * 2) + "s";
+  butterflyArea.appendChild(butterfly);
+});
+function makePetal() {
+  const petal = document.createElement("div");
+  petal.className = "petal";
+  petal.textContent = Math.random() > .5 ? "✿" : "❀";
+  petal.style.left = Math.random() * 100 + "%";
+  petal.style.setProperty("--drift", (Math.random() * 180 - 90) + "px");
+  petal.style.animationDuration = (8 + Math.random() * 8) + "s";
+  document.getElementById("petals").appendChild(petal);
+  setTimeout(() => petal.remove(), 17000);
+}
+setInterval(makePetal, 850);
+
+/* ALL NINE SCHOOL MEMORIES */
+const memories = [
+{title:"The Day We First Met",date:"August 28, 2015 · 10:35 AM",text:[
+"Kanna, do you remember the first time we met?",
+"It was August 28, 2015, at 10:35 AM.",
+"Who would have thought that one ordinary day at school would become the beginning of so many memories?",
+"I never imagined that someone I was meeting that day would become such an important part of my story.",
+"And there's something funny about our first days. You called me \"Akka\" at first! You continued calling me that for a few days, and then suddenly you started calling me by my name.",
+"I accepted it normally, without making a big deal out of it.",
+"Little did I know how many memories we would create together."
+]},
+{title:"From Strangers to Best Friends",date:"Our School Days",text:[
+"Kanna, slowly, we became friends.","Then we became closer, and eventually, we became best friends.",
+"We were both class leaders too. Imagine that! Two class leaders with so many stories, arguments and little adventures.",
+"And there's one thing I never told you properly.",{special:"I fell for you at first sight."},
+"You might not have known it, but that was how my feelings began.",
+"Our friendship continued growing, and school slowly became a place filled with memories of us."
+]},
+{title:"The First Proposal",date:"4th Class",text:[
+"Do you remember proposing to me in 4th class?","I rejected you.",
+"But even after that, our friendship continued just as it had before.",
+"We still talked, spent time together and behaved normally.",
+"At that time, I didn't understand what was happening inside my own heart.",
+"I had no idea how complicated my feelings would become in the years that followed."
+]},
+{title:"The Feelings I Didn't Understand",date:"5th Class",text:[
+"Kanna, do you remember what happened in 5th class?","At first, I didn't understand my own feelings.",
+"Then Lakshmi Bai told me that you had proposed to our classmate Suvarna.",
+"I became so angry. I ignored you and even fought with you.",
+"That's when I started understanding that maybe my feelings were not as simple as I thought.",
+"I decided that I would propose to you.",
+"But the next day, I had stomach pain and couldn't come to school.",
+"When Lakshmi Bai told me what had happened, my heart broke.",
+"After that, you proposed to me many times. And every single time, I rejected you.",
+{special:"But deep down, I wanted to accept you."},
+"I just didn't know how to express what I was feeling."
+]},
+{title:"Our Little School Adventures",date:"The Classroom Memories",text:[
+"Kanna, school wasn't only about lessons and homework.",
+"Remember our exam days? We sometimes copied during exams, and we always challenged each other over who would get first rank.",
+"Most of the time, I got first rank. Sometimes, you did.",
+"Neither of us wanted to lose that little competition!",
+"And our book chats and exchanged notes deserve their own place in our memories.",
+"We found our own ways to communicate, even inside our books.",
+"Do you remember the incident with Siddhu and Bhavana?",
+"You, me, Siddhu and Bhavana were talking about who loved whom.",
+"Siddhu said that he loved Heena. But Heena overheard him and complained to the class teacher.",
+"Then Priyanka teacher called all of us. We were so nervous!",
+"But I changed the topic and somehow made everyone follow along. And our teacher believed it!",
+"Kanna, whenever we got into trouble, I somehow ended up taking the lead and finding a way out.",
+"Some things never change, do they?"
+]},
+{title:"The Farewell Dance",date:"5th Class Farewell",text:[
+"Kanna, do you remember my first dance?",
+"It was at our 5th-class farewell, and I danced for the first time to \"Gopikamma Charudu\".",
+"I was expecting you to compliment me.","But instead, you teased me!",
+{quote:"\"Mi dance break dance laga vundhi.\""},
+"I became furious.","I complained to our class teacher, and she scolded you.","But you continued teasing me!","Finally, I replied:",
+{quote:"\"Nenu adhi ayina chesa nuv adhi kuda cheyaledhu gaa.\""},
+"I was so annoyed with you that day!",
+"I expected a compliment from you, but you gave me a teasing memory instead.",
+"And somehow, even that became part of our story."
+]},
+{title:"Our Krishna and Gopika Dance",date:"5th Class Anniversary",text:[
+"Kanna, this is one of my most precious school memories.",
+"Do you remember our anniversary celebration?","You were Krishna, and I was Gopika.",
+"Honestly, I didn't want to dance with you because of what had happened with the proposal.",
+"But somehow, I ended up dancing with you anyway.",
+"And do you know what made me even more furious?",
+"You were dancing with the other Gopikas too! 😂","I never told you that I was upset.",
+"But Kanna, there's something else about that dance that you never knew.",
+{special:"I was actually so happy dancing with you."},
+"I didn't express my feelings, not even a little.",
+"But inside my heart, I was so excited and happy.",
+"And then, while we were dancing, you took my hand and spun me around.",
+{special:"Kanna… at that moment, it felt like the whole world had stopped."},
+"I couldn't see anything else.","I didn't notice anyone around me.",
+"My eyes were on you, and for those few seconds, it felt like you were the only person in the entire world.",
+"It sounds like a scene from a movie, doesn't it?","But I'm not describing a movie scene.",
+"I'm telling you exactly what I felt that day.",
+"I was hiding my happiness behind a normal expression, while my heart was holding on to one of its happiest moments.",
+"I'll always remember how I felt.",
+{special:"Because that wasn't just a dance for me. It was one of my most precious school memories."}
+]},
+{title:"The Silent Days",date:"As School Went On",text:[
+"After 5th class ended, things started changing between us.","We stopped talking.",
+"In 6th class, you proposed to me many times, and I rejected you every time.",
+"I didn't want to talk to you, but somehow I couldn't control myself.",
+"Whenever we interacted, we ended up fighting or arguing.",
+"You also stopped attending school regularly.","And I felt upset.",
+"Every day, I waited for you to come to school.",
+"When you came, I felt happy and excited. I wanted to talk to you, but instead, I ignored you.",
+"You tried talking to me, but somehow we always ended up arguing.",
+"There was also a time when the girls and boys became rivals.","We completely stopped talking.",
+"Still, I wanted your attention every day.","I kept waiting for you to notice me, even though I never said it.",
+"And later, with the help of our Hindi teacher, I even started teasing the boys.",
+"Those days were full of arguments, mischief, unspoken feelings and so many things I never knew how to express."
+]},
+{title:"School Wasn't the End",date:"The End of Our School Days",text:[
+"And then, our school life came to an end.","We went our separate ways.",
+"So many memories were left behind in those classrooms, corridors and school days.",
+"There were things I said, things I never said, moments we laughed, moments we fought and feelings I kept hidden.",
+"Maybe we didn't understand every moment when it was happening.",
+"But looking back now, I realise how many little memories became part of my life.",
+"Kanna, this is only one chapter of our story.",
+{special:"This isn't the end of our story."},
+"There's still another chapter waiting.","And I'll tell you about that in the next chapter.",
+{sp
