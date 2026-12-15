@@ -772,4 +772,57 @@ myWishes.addEventListener("ended",()=>{
 
 /* AUDIO PROGRESS */
 
-function updatePr
+function updateProgress(){
+  if(
+    !currentRecording ||
+    !Number.isFinite(currentRecording.duration) ||
+    currentRecording.duration <= 0
+  ) return;
+
+  const percentage =
+    (currentRecording.currentTime / currentRecording.duration) * 100;
+
+  audioProgress.style.width = percentage + "%";
+}
+
+mySong.addEventListener("timeupdate", updateProgress);
+myWishes.addEventListener("timeupdate", updateProgress);
+
+/* REPLAY */
+
+function replaySurprise(){
+  stopAllAudio();
+
+  if(countdownTimer) clearInterval(countdownTimer);
+  countdownTimer = null;
+
+  discovered.clear();
+
+  document.querySelectorAll(".memory-star").forEach(star => {
+    star.classList.remove("discovered");
+  });
+
+  document.getElementById("photoViewer").classList.remove("visible");
+  document.getElementById("memoryPhoto").src = "";
+  document.getElementById("memoryCaption").textContent = "";
+
+  document.getElementById("memoryCount").textContent =
+    "0 OF 5 MEMORIES DISCOVERED";
+
+  document.getElementById("memoryHint").textContent =
+    "Every little star has something waiting for you.";
+
+  document.getElementById("memoryContinue").classList.add("hidden");
+
+  audioProgress.style.width = "0%";
+  audioRetry.classList.add("hidden");
+
+  currentRecording = null;
+  audioStageStarted = false;
+
+  showScreen("opening");
+}
+
+</script>
+</body>
+</html>
