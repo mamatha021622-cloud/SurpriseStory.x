@@ -1,0 +1,536 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100d1c">
+<title>The Secret Nine | Birthday Mission</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Orbitron:wght@600;800&display=swap');
+
+:root {
+  --bg:#100d1c;
+  --panel:#1a1630;
+  --pink:#ff4fa3;
+  --cyan:#54eaff;
+  --gold:#ffd36e;
+  --white:#fff;
+}
+
+* {
+  box-sizing:border-box;
+}
+
+body {
+  margin:0;
+  min-height:100vh;
+  background:
+    radial-gradient(circle at top,#30204b 0%,transparent 45%),
+    var(--bg);
+  color:var(--white);
+  font-family:'Poppins',sans-serif;
+  text-align:center;
+  overflow-x:hidden;
+}
+
+section {
+  width:min(900px,92%);
+  margin:auto;
+  padding:55px 0;
+}
+
+.hidden {
+  display:none !important;
+}
+
+h1,h2,h3,p {
+  margin-top:0;
+}
+
+h1 {
+  font-size:clamp(2.4rem,8vw,5rem);
+  font-weight:800;
+  line-height:1.1;
+}
+
+h2 {
+  color:var(--gold);
+}
+
+p {
+  line-height:1.8;
+  color:#ded9ed;
+}
+
+.accent {
+  color:var(--pink);
+}
+
+.subtitle {
+  color:#bdb4d4;
+  font-size:1rem;
+}
+
+.card {
+  background:rgba(26,22,48,.92);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:22px;
+  padding:28px;
+  margin:22px auto;
+  box-shadow:0 15px 45px rgba(0,0,0,.25);
+}
+
+button {
+  border:0;
+  border-radius:40px;
+  padding:15px 28px;
+  background:linear-gradient(90deg,var(--pink),#b34cff);
+  color:white;
+  font-size:1rem;
+  font-weight:700;
+  cursor:pointer;
+  font-family:inherit;
+  box-shadow:0 7px 25px rgba(255,79,163,.25);
+  transition:.2s;
+}
+
+button:hover {
+  transform:translateY(-3px);
+}
+
+button:disabled {
+  opacity:.6;
+  cursor:default;
+}
+
+.small {
+  font-size:.85rem;
+  color:#aaa0c2;
+}
+
+.tag {
+  display:inline-block;
+  padding:8px 15px;
+  border:1px solid var(--cyan);
+  color:var(--cyan);
+  border-radius:30px;
+  font-size:.8rem;
+  letter-spacing:2px;
+  margin-bottom:20px;
+}
+
+#intro {
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+
+#countNumber {
+  font-family:'Orbitron',sans-serif;
+  font-size:clamp(5rem,20vw,9rem);
+  color:var(--pink);
+  text-shadow:0 0 30px rgba(255,79,163,.5);
+  margin:15px 0;
+}
+
+video {
+  width:100%;
+  border-radius:18px;
+  background:#000;
+  margin-top:15px;
+}
+
+.gang-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:14px;
+}
+
+.gang-item {
+  background:#26203e;
+  padding:20px 10px;
+  border-radius:15px;
+  border:1px solid rgba(255,255,255,.08);
+}
+
+.gang-item strong {
+  display:block;
+  color:var(--cyan);
+  font-size:1.2rem;
+}
+
+.message {
+  text-align:left;
+}
+
+.message p {
+  margin:18px 0;
+}
+
+.final-title {
+  color:var(--gold);
+  font-size:clamp(1.6rem,5vw,2.6rem);
+  line-height:1.5;
+}
+
+footer {
+  color:#817895;
+  font-size:.8rem;
+  padding:25px;
+}
+
+.confetti {
+  position:fixed;
+  top:-15px;
+  width:9px;
+  height:13px;
+  pointer-events:none;
+  z-index:99;
+  animation:fall 3.5s linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform:translateY(110vh) rotate(720deg);
+    opacity:0;
+  }
+}
+
+@media(max-width:520px) {
+  .card {padding:20px;}
+  .gang-grid {grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="ReelAudio-62712.mp3" type="audio/mpeg">
+</audio>
+
+<!-- INTRO -->
+<section id="intro">
+  <span class="tag">TOP SECRET MISSION</span>
+
+  <h1>THE <span class="accent">SECRET</span><br>NINE</h1>
+
+  <p class="subtitle">
+    Eight friends. One birthday boy.<br>
+    One unforgettable surprise.
+  </p>
+
+  <div class="card">
+    <h2>🚨 CLASSIFIED ALERT 🚨</h2>
+    <p>
+      The most wanted birthday boy has been located!
+      Eight members have prepared a secret operation.
+    </p>
+    <p>
+      <strong style="color:#ffd36e">
+        MISSION: Make you laugh, embarrass you
+        and wish you the happiest birthday!
+      </strong>
+    </p>
+    <p>WARNING: Escape is impossible. You're stuck with us forever! 😂</p>
+  </div>
+
+  <button id="startBtn" onclick="startMission()">
+    OPEN YOUR SURPRISE 🎁
+  </button>
+
+  <p class="small">Tap to begin the birthday mission.</p>
+</section>
+
+<!-- COUNTDOWN -->
+<section id="countdown" class="hidden">
+  <span class="tag">MISSION ACTIVATED</span>
+
+  <h2>GET READY, BIRTHDAY BOY!</h2>
+  <p>Something special is waiting for you...</p>
+
+  <div id="countNumber">3</div>
+
+  <p class="small">THE SECRET NINE PRESENTS...</p>
+</section>
+
+<!-- VIDEO -->
+<section id="videoSection" class="hidden">
+  <span class="tag">SPECIAL TRANSMISSION</span>
+
+  <h1>YOUR <span class="accent">GANG</span> ❤️</h1>
+
+  <p>
+    Eight people. One video. Countless memories.
+  </p>
+
+  <div class="card">
+    <h2>🎬 A MESSAGE FROM YOUR FRIENDS</h2>
+
+    <video id="friendVideo" controls playsinline preload="metadata">
+      <source src="VID_20261215_004218_004.mp4" type="video/mp4">
+      Your browser does not support this video.
+    </video>
+
+    <p class="small">
+      Press play to watch your friends' birthday wishes.
+    </p>
+  </div>
+
+  <button onclick="showGang()">
+    CONTINUE THE MISSION ➜
+  </button>
+</section>
+
+<!-- GANG REPORT -->
+<section id="gangSection" class="hidden">
+  <span class="tag">CONFIDENTIAL GANG REPORT</span>
+
+  <h1>THE <span class="accent">CRAZY</span> GANG 😂</h1>
+
+  <div class="card">
+    <h2>MISSION REPORT</h2>
+
+    <div class="gang-grid">
+      <div class="gang-item">
+        <strong>08</strong>
+        Friends
+      </div>
+
+      <div class="gang-item">
+        <strong>01</strong>
+        Birthday Legend
+      </div>
+
+      <div class="gang-item">
+        <strong>∞</strong>
+        Memories
+      </div>
+
+      <div class="gang-item">
+        <strong>100%</strong>
+        Madness
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>⚠️ OFFICIAL WARNING ⚠️</h2>
+
+    <p>
+      This gang is responsible for unlimited teasing,
+      unnecessary arguments, silly jokes, crazy memories
+      and permanent friendship.
+    </p>
+
+    <p>
+      Leaving this gang is not an option.
+      Membership cannot be cancelled. 😂
+    </p>
+  </div>
+
+  <button onclick="showEnding()">
+    OPEN YOUR FINAL MESSAGE ❤️
+  </button>
+</section>
+
+<!-- FINAL BIRTHDAY MESSAGE -->
+<section id="ending" class="hidden">
+  <span class="tag">FINAL TRANSMISSION</span>
+
+  <h1>HAPPY <span class="accent">BIRTHDAY!</span> 🎂</h1>
+
+  <div class="card message">
+
+    <h2 style="text-align:center">
+      ❤️ A MESSAGE FROM YOUR SECRET EIGHT
+    </h2>
+
+    <p>
+      🎉 HAPPY BIRTHDAY, YOU LEGEND! 🎂😂
+    </p>
+
+    <p>
+      Well, well, well… today's the day our favourite
+      headache gets another year older! 🤣
+    </p>
+
+    <p>
+      First of all, congratulations on surviving another
+      year with this crazy gang. Honestly, we don't know
+      how you manage to tolerate us, and we're not sure
+      how we manage to tolerate you either! 😂
+    </p>
+
+    <p>
+      Life wouldn't be the same without your madness,
+      your stupid jokes, your drama and all those
+      unforgettable moments.
+    </p>
+
+    <p>
+      We might roast you, tease you and annoy you every
+      chance we get, but that's our way of showing how
+      much you mean to us.
+    </p>
+
+    <p>
+      May this year bring you endless happiness, success,
+      exciting adventures and everything you've been
+      wishing for.
+    </p>
+
+    <p>
+      Keep smiling, keep laughing, keep being crazy
+      and never lose that legendary version of yourself.
+    </p>
+
+    <p>And remember one thing…</p>
+
+    <p>
+      <strong>
+        You can change your hairstyle, your clothes,
+        your phone and even your attitude, but you
+        CANNOT change your gang! 🤣
+      </strong>
+    </p>
+
+    <p>
+      You're stuck with us for life. No refunds,
+      no replacements and absolutely NO EXIT! 😂
+    </p>
+
+    <h2 class="final-title" style="text-align:center">
+      NINE MEMBERS.<br>
+      ONE GANG.<br>
+      A LIFETIME OF MADNESS! 🔥
+    </h2>
+
+    <p style="text-align:center;color:#ffd36e;font-weight:800">
+      WITH LOVE, LAUGHTER AND UNLIMITED LEG-PULLING,
+      <br><br>
+      ❤️ YOUR SECRET EIGHT
+    </p>
+
+  </div>
+
+  <div class="card">
+    <h2>MISSION STATUS: COMPLETED ✅</h2>
+
+    <h2 class="final-title">
+      ONCE A GANG,<br>
+      ALWAYS A GANG! ❤️
+    </h2>
+
+    <p>
+      You're stuck with us forever.<br>
+      No refunds. No replacements. No escape! 😂
+    </p>
+  </div>
+
+  <button onclick="replayMission()">
+    ↻ REPLAY THE SURPRISE
+  </button>
+</section>
+
+<footer>
+  MADE WITH ❤️ BY THE SECRET EIGHT
+  <br>
+  THE SECRET NINE • EST. FOREVER
+</footer>
+
+<script>
+const sections = [
+  "intro",
+  "countdown",
+  "videoSection",
+  "gangSection",
+  "ending"
+];
+
+const music = document.getElementById("bgMusic");
+const video = document.getElementById("friendVideo");
+
+function showSection(id) {
+  sections.forEach(section => {
+    document.getElementById(section).classList.add("hidden");
+  });
+
+  document.getElementById(id).classList.remove("hidden");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function startMission() {
+  music.volume = 0.45;
+  music.play().catch(() => {
+    console.log("Music playback needs user interaction.");
+  });
+
+  showSection("countdown");
+
+  let number = 3;
+  const display = document.getElementById("countNumber");
+  display.textContent = number;
+
+  const timer = setInterval(() => {
+    number--;
+
+    if (number > 0) {
+      display.textContent = number;
+    } else {
+      clearInterval(timer);
+      display.textContent = "GO!";
+
+      setTimeout(() => {
+        showSection("videoSection");
+        celebrate();
+      }, 800);
+    }
+  }, 1000);
+}
+
+function showGang() {
+  video.pause();
+  showSection("gangSection");
+  celebrate();
+}
+
+function showEnding() {
+  showSection("ending");
+  celebrate();
+}
+
+function replayMission() {
+  video.pause();
+  video.currentTime = 0;
+
+  showSection("intro");
+  celebrate();
+}
+
+function celebrate() {
+  const symbols = ["🎉","✨","💖","🎊","⭐","😂"];
+
+  for (let i = 0; i < 45; i++) {
+    const piece = document.createElement("div");
+    piece.className = "confetti";
+    piece.textContent =
+      symbols[Math.floor(Math.random() * symbols.length)];
+
+    piece.style.left = Math.random() * 100 + "vw";
+    piece.style.animationDelay = Math.random() * 1.5 + "s";
+    piece.style.fontSize = (12 + Math.random() * 15) + "px";
+
+    document.body.appendChild(piece);
+
+    setTimeout(() => piece.remove(), 5000);
+  }
+}
+</script>
+
+</body>
+</html>
