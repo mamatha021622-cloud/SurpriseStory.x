@@ -3,437 +3,711 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Happy Birthday Kanna ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project KANNA | A Midnight Surprise</title>
 
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;
- min-height:100vh;
- background:linear-gradient(145deg,#190811,#54152e,#210914);
- color:#fff0f5;
- font-family:Georgia,serif;
- text-align:center;
- overflow-x:hidden;
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap');
+
+:root {
+  --gold: #d9c18d;
+  --white: #f8f4ed;
+  --muted: #c6c0d2;
 }
-.scene{
- display:none;
- min-height:100vh;
- padding:30px 18px;
- align-items:center;
- justify-content:center;
- flex-direction:column;
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background:
+    radial-gradient(ellipse at 50% 40%, rgba(37,48,91,.5), transparent 55%),
+    radial-gradient(ellipse at 15% 85%, rgba(40,32,75,.35), transparent 45%),
+    linear-gradient(145deg, #030611, #080d20 48%, #030611);
+  color: var(--white);
+  font-family: 'Montserrat', sans-serif;
 }
-.scene.active{display:flex;animation:fade 1s ease}
-@keyframes fade{
- from{opacity:0;transform:translateY(15px)}
- to{opacity:1;transform:translateY(0)}
+
+#sky {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
 }
-.card{
- width:100%;
- max-width:680px;
- padding:28px 20px;
- border:1px solid #d987a6;
- border-radius:22px;
- background:#ffffff10;
- box-shadow:0 0 35px #ff8caf30;
+
+.ambient-star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: #fff;
+  border-radius: 50%;
+  opacity: .65;
+  box-shadow: 0 0 7px 2px rgba(220,230,255,.4);
+  animation: twinkle 3s ease-in-out infinite alternate;
 }
-h1{color:#ffb6ce;font-size:clamp(32px,8vw,54px)}
-h2{color:#ffc3d7;font-size:28px}
-p{font-size:18px;line-height:1.8}
-button{
- padding:13px 25px;
- margin:10px 5px;
- border:1px solid #ffc5d8;
- border-radius:30px;
- background:linear-gradient(120deg,#ed789f,#a92c58);
- color:white;font-size:16px;cursor:pointer;
+
+@keyframes twinkle {
+  from { opacity: .2; transform: scale(.7); }
+  to { opacity: .95; transform: scale(1.5); }
 }
-button:active{transform:scale(.96)}
-.small{font-size:14px;color:#f5b8cc}
-#countdown{font-size:100px;color:#ffc0d5}
-#galleryImage{
- width:100%;max-width:430px;max-height:55vh;
- object-fit:contain;border-radius:16px;
- box-shadow:0 0 25px #ff8caf55;
- transition:opacity .3s;
+
+.shooting-star {
+  position: absolute;
+  width: 100px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #fff, transparent);
+  box-shadow: 0 0 8px #dce6ff;
+  transform: rotate(-35deg);
+  animation: shoot 1.4s linear forwards;
 }
-.letter{text-align:left;white-space:pre-line;font-size:16px}
-.falling{
- position:fixed;top:-35px;z-index:20;
- pointer-events:none;animation:fall linear forwards;
+
+@keyframes shoot {
+  from { opacity: 0; transform: translate(0,0) rotate(-35deg); }
+  10% { opacity: 1; }
+  to { opacity: 0; transform: translate(-350px,220px) rotate(-35deg); }
 }
-@keyframes fall{
- to{transform:translateY(110vh) rotate(500deg);opacity:0}
+
+.falling-heart {
+  position: absolute;
+  top: -35px;
+  color: rgba(255,255,255,.58);
+  font-size: 17px;
+  font-weight: 200;
+  animation: heartFall linear forwards;
+  text-shadow: 0 0 10px rgba(255,255,255,.3);
+}
+
+@keyframes heartFall {
+  0% { transform: translateY(-30px) rotate(0deg); opacity: 0; }
+  10% { opacity: .7; }
+  85% { opacity: .55; }
+  100% { transform: translateY(110vh) rotate(100deg); opacity: 0; }
+}
+
+main {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+}
+
+.screen {
+  display: none;
+  min-height: 100vh;
+  padding: 45px 20px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  animation: screenIn 1.2s ease both;
+}
+
+.screen.active { display: flex; }
+
+@keyframes screenIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+h1, h2, h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 400;
+}
+
+h1 {
+  font-size: clamp(48px, 10vw, 88px);
+  line-height: 1;
+  margin: 8px 0 20px;
+  color: #fffaf0;
+  text-shadow: 0 0 35px rgba(210,195,160,.2);
+}
+
+h2 {
+  font-size: clamp(36px, 7vw, 58px);
+  margin: 0 0 15px;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 2px;
+  line-height: 2;
+}
+
+.gold { color: var(--gold); }
+
+button {
+  font-family: 'Montserrat', sans-serif;
+  cursor: pointer;
+}
+
+.main-button {
+  margin-top: 35px;
+  padding: 15px 30px;
+  border: 1px solid rgba(217,193,141,.75);
+  border-radius: 2px;
+  background: rgba(217,193,141,.07);
+  color: #f8eed9;
+  letter-spacing: 3px;
+  font-size: 10px;
+  text-transform: uppercase;
+  transition: .35s;
+}
+
+.main-button:hover {
+  background: rgba(217,193,141,.2);
+  box-shadow: 0 0 25px rgba(217,193,141,.15);
+  transform: translateY(-2px);
+}
+
+.small-note {
+  margin-top: 20px;
+  color: #8e91a7;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+#countNumber {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(110px, 25vw, 190px);
+  color: var(--gold);
+  text-shadow: 0 0 50px rgba(217,193,141,.35);
+  animation: countPulse .9s ease;
+}
+
+@keyframes countPulse {
+  0% { transform: scale(.6); opacity: 0; }
+  45% { transform: scale(1.12); opacity: 1; }
+  100% { transform: scale(1); }
+}
+
+.birthday-title {
+  animation: revealTitle 2s ease both;
+}
+
+@keyframes revealTitle {
+  0% { opacity: 0; transform: scale(.8); letter-spacing: 1px; }
+  100% { opacity: 1; transform: scale(1); letter-spacing: 2px; }
+}
+
+.audio-help {
+  margin-top: 22px;
+  padding: 11px 18px;
+  background: transparent;
+  border: 1px solid rgba(255,255,255,.25);
+  color: #e9dfcc;
+  font-size: 10px;
+  letter-spacing: 2px;
+  display: none;
+}
+
+.moon-frame {
+  width: min(78vw, 330px);
+  height: min(78vw, 330px);
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1px solid rgba(226,215,190,.5);
+  box-shadow:
+    0 0 35px rgba(202,210,255,.17),
+    0 0 100px rgba(151,165,218,.12),
+    inset 0 0 35px rgba(0,0,0,.3);
+  margin: 24px auto;
+  animation: moonRise 2s ease both;
+}
+
+.moon-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@keyframes moonRise {
+  from { opacity: 0; transform: translateY(35px) scale(.88); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.moon-date {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px;
+  color: var(--gold);
+  margin: 8px 0;
+}
+
+.moon-phase {
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: #c3c8dd;
+  text-transform: uppercase;
+}
+
+.memory-intro {
+  max-width: 500px;
+  color: #b9bad0;
+  font-size: 12px;
+  line-height: 2;
+  margin: 0 auto 30px;
+}
+
+.star-grid {
+  width: min(92vw, 540px);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px 12px;
+  margin: 15px auto 25px;
+}
+
+.memory-star {
+  background: transparent;
+  border: 0;
+  color: var(--gold);
+  min-height: 105px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: .3s;
+}
+
+.memory-star .star-icon {
+  font-size: 43px;
+  line-height: 1;
+  text-shadow: 0 0 15px rgba(230,211,160,.7);
+  animation: starFloat 3s ease-in-out infinite alternate;
+}
+
+.memory-star:nth-child(even) .star-icon { animation-delay: 1s; }
+.memory-star:nth-child(3n) .star-icon { animation-delay: 1.7s; }
+
+@keyframes starFloat {
+  from { transform: translateY(3px) scale(.92); opacity: .75; }
+  to { transform: translateY(-5px) scale(1.08); opacity: 1; }
+}
+
+.memory-star .star-label {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #b9b5c7;
+  text-transform: uppercase;
+}
+
+.memory-star.opened .star-icon {
+  color: #fff;
+  text-shadow: 0 0 25px white;
+}
+
+.memory-star:disabled { cursor: default; opacity: .85; }
+
+.memory-display {
+  width: min(90vw, 470px);
+  margin: 15px auto;
+  display: none;
+  animation: screenIn .8s ease both;
+}
+
+.photo-frame {
+  position: relative;
+  padding: 12px;
+  background: linear-gradient(135deg, rgba(255,255,255,.24), rgba(255,255,255,.03), rgba(217,193,141,.25));
+  border: 1px solid rgba(232,220,190,.65);
+  box-shadow: 0 15px 55px rgba(0,0,0,.5), 0 0 25px rgba(217,193,141,.1);
+}
+
+.photo-frame::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(255,255,255,.18);
+  pointer-events: none;
+}
+
+.photo-frame img {
+  display: block;
+  width: 100%;
+  max-height: 390px;
+  object-fit: contain;
+  background: rgba(0,0,0,.25);
+}
+
+.memory-message {
+  font-family: 'Cormorant Garamond', serif;
+  color: #f4e8d0;
+  font-size: 25px;
+  line-height: 1.4;
+  margin: 18px 5px;
+}
+
+.memory-counter {
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: #aaa9bf;
+  margin: 12px 0;
+}
+
+.letter-box {
+  width: min(92vw, 650px);
+  max-height: 68vh;
+  overflow-y: auto;
+  padding: 28px 25px;
+  border: 1px solid rgba(217,193,141,.25);
+  background: linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.015));
+  box-shadow: 0 20px 60px rgba(0,0,0,.22);
+  text-align: left;
+  scrollbar-color: rgba(217,193,141,.4) transparent;
+}
+
+.letter-box p {
+  color: #e0dce3;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  line-height: 1.65;
+  margin: 0 0 17px;
+}
+
+.final-signature {
+  font-family: 'Cormorant Garamond', serif;
+  color: var(--gold);
+  font-size: 27px;
+  margin-top: 28px;
+}
+
+.hidden { display: none !important; }
+
+@media (max-width: 430px) {
+  .screen { padding: 35px 16px; }
+  .star-grid { gap: 15px 5px; }
+  .memory-star .star-icon { font-size: 36px; }
+  .letter-box { padding: 22px 18px; }
+  .letter-box p { font-size: 18px; }
 }
 </style>
 </head>
 
 <body>
+<div id="sky"></div>
 
-<!-- 1. OPENING -->
-<section class="scene active" id="scene1">
- <div class="card">
-  <h1>Hey Kanna... ❤️</h1>
-  <p>
-   I've made something for you, with lots of affection and care.
-   I don't know if this is special enough, but I truly hope you like it. ❤️
-   Today, this little surprise is all yours.
-  </p>
-  <button onclick="beginCountdown()">Continue ❤️</button>
- </div>
-</section>
+<audio id="music" src="ReelAudio-68573.mp3" loop preload="auto"></audio>
+<audio id="voice" src="my-voice.mp3" preload="auto"></audio>
 
-<!-- 2. COUNTDOWN -->
-<section class="scene" id="scene2">
- <div class="card">
-  <h2>A little surprise is waiting...</h2>
-  <div id="countdown">3</div>
-  <p>Get ready, Kanna! ❤️</p>
- </div>
-</section>
+<main>
 
-<!-- 3. BIRTHDAY REVEAL -->
-<section class="scene" id="scene3">
- <div class="card">
-  <h1>HAPPY BIRTHDAY</h1>
-  <h1>KANNA! ❤️🎂</h1>
-  <p>Today, this little celebration is all yours.</p>
-  <p class="small">Your special birthday message is playing ❤️</p>
-  <button onclick="nextScene()">Continue ❤️</button>
- </div>
-</section>
+  <!-- 1. OPENING -->
+  <section id="opening" class="screen active">
+    <div class="eyebrow">A little universe, made for you</div>
+    <h1>Something<br><span class="gold">Special</span></h1>
+    <p class="subtitle">Some moments deserve their own universe.</p>
+    <button class="main-button" onclick="beginSurprise()">Open Your Surprise</button>
+    <div class="small-note">A midnight memory • 16 December</div>
+  </section>
 
-<!-- 4. BIRTHDAY WISHES -->
-<section class="scene" id="scene4">
- <div class="card">
-  <h1>It's your special day! 🎉</h1>
-  <p>
-   May your days be filled with happiness,
-   your dreams turn into reality,
-   and your life always have beautiful reasons to smile.
-  </p>
-  <p>Happy Birthday, Kanna! ❤️</p>
-  <button onclick="nextScene()">Continue ❤️</button>
- </div>
-</section>
+  <!-- 2. COUNTDOWN -->
+  <section id="countdown" class="screen">
+    <div class="eyebrow">The moment is almost here</div>
+    <div id="countNumber">3</div>
+    <p class="subtitle">A little moment before your day begins...</p>
+  </section>
 
-<!-- 5. PHOTO GALLERY -->
-<section class="scene" id="scene5">
- <div class="card">
-  <h2>A little collection of memories 📸</h2>
-  <img id="galleryImage"
-       src="IMG_20261214_133044_648.jpg"
-       alt="Kanna's photo">
-  <p id="photoNumber" class="small">Photo 1 of 5</p>
-  <p id="caption">A special memory ❤️</p>
-  <button onclick="previousPhoto()">Previous</button>
-  <button onclick="nextPhoto()">Next</button>
-  <br>
-  <button onclick="nextScene()">Continue ❤️</button>
- </div>
-</section>
+  <!-- 3. BIRTHDAY REVEAL -->
+  <section id="birthday" class="screen">
+    <div class="eyebrow">Tonight, the universe celebrates you</div>
+    <h1 class="birthday-title">Happy Birthday,<br><span class="gold">Kanna!</span></h1>
+    <p class="subtitle">May your world always be filled with light.</p>
+    <p class="small-note">A wish from my heart to yours.</p>
+    <button id="audioHelp" class="audio-help" onclick="startAudioAgain()">Tap here to play the music</button>
+    <button class="main-button" onclick="showScreen('moon')">Continue</button>
+  </section>
 
-<!-- 6. PERSONAL MESSAGE -->
-<section class="scene" id="scene6">
- <div class="card">
-  <h2>A little something from me... ❤️</h2>
-  <p>
-   Some feelings are easier to express through our own voice.
-   I hope you listen to this little message from my heart.
-  </p>
-  <p class="small">Your birthday voice message will be here.</p>
-  <button onclick="replayMessage()">Play my message ❤️</button>
-  <button onclick="pauseMusic()">Pause music</button>
-  <button onclick="nextScene()">Continue ❤️</button>
- </div>
-</section>
+  <!-- 4. REAL MOON -->
+  <section id="moon" class="screen">
+    <div class="eyebrow">Written in the night sky</div>
+    <h2>Your <span class="gold">Moon</span></h2>
+    <div class="moon-frame">
+      <img src="file_0000000083ac8211a0771e2ef66c3773.png" alt="Moon">
+    </div>
+    <div class="moon-date">16 December 2005</div>
+    <div class="moon-phase">Waning Gibbous</div>
+    <p class="subtitle" style="margin-top:20px;">A little piece of the universe from your special day.</p>
+    <button class="main-button" onclick="showScreen('memories')">Discover Your Stars</button>
+  </section>
 
-<!-- 7. MELODY -->
-<section class="scene" id="scene7">
- <div class="card">
-  <h2>A melody just for you... 🎻</h2>
-  <p>
-   Sometimes music says what words cannot.
-   I hope this little melody makes you smile.
-  </p>
-  <p>Enjoy your special day, Kanna! ❤️</p>
-  <button onclick="nextScene()">Continue ❤️</button>
- </div>
-</section>
+  <!-- 5. FIVE INTERACTIVE PHOTO STARS -->
+  <section id="memories" class="screen">
+    <div class="eyebrow">Five little pieces of memory</div>
+    <h2>Find Your <span class="gold">Stars</span></h2>
+    <p class="memory-intro">Each little star holds a memory. Tap a star and let it reveal what is hidden inside.</p>
 
-<!-- 8. LETTER -->
-<section class="scene" id="scene8">
- <div class="card">
-  <h2>A letter for you, Kanna ❤️</h2>
-  <div class="letter">
-Happy Birthday, Kanna! ❤️🎂
+    <div class="star-grid" id="starGrid">
+      <button class="memory-star" onclick="openMemory(0)" id="star0">
+        <span class="star-icon">✧</span><span class="star-label">Star One</span>
+      </button>
+      <button class="memory-star" onclick="openMemory(1)" id="star1">
+        <span class="star-icon">✦</span><span class="star-label">Star Two</span>
+      </button>
+      <button class="memory-star" onclick="openMemory(2)" id="star2">
+        <span class="star-icon">✧</span><span class="star-label">Star Three</span>
+      </button>
+      <button class="memory-star" onclick="openMemory(3)" id="star3">
+        <span class="star-icon">✦</span><span class="star-label">Star Four</span>
+      </button>
+      <button class="memory-star" onclick="openMemory(4)" id="star4">
+        <span class="star-icon">✧</span><span class="star-label">Star Five</span>
+      </button>
+    </div>
 
-Some feelings are difficult to put into words. No matter how much time passes or how things change, you will always hold a special place in my heart.
+    <div class="memory-display" id="memoryDisplay">
+      <div class="photo-frame">
+        <img id="memoryPhoto" src="" alt="A special memory">
+      </div>
+      <div class="memory-message" id="memoryMessage"></div>
+      <div class="memory-counter" id="memoryCounter"></div>
+    </div>
 
-Some people become beautiful memories, while some remain special feelings that time cannot easily change. You're one of those people for me. ❤️
+    <p class="small-note" id="starProgress">0 OF 5 STARS DISCOVERED</p>
+    <button class="main-button" id="letterButton" onclick="showScreen('letter')" disabled style="opacity:.4;cursor:not-allowed;">
+      Continue to your letter
+    </button>
+  </section>
 
-Don't worry, Kanna. I'll always be there for you. Whenever you feel like coming back, you can. No matter how much time has passed, I'll welcome you with the same affection, care and warmth as always.
+  <!-- 6. PERSONAL LETTER -->
+  <section id="letter" class="screen">
+    <div class="eyebrow">A few words from my heart</div>
+    <h2>Dear <span class="gold">Kanna</span></h2>
 
-I don't know what the future holds, but I genuinely wish you happiness, peace and success in everything you do.
+    <div class="letter-box">
+      <p>Happy Birthday, Kanna! ❤️</p>
 
-Enjoy your life, Kanna. I'll always keep you in my prayers. May every year bring you endless happiness, good health, success and countless blessings.
+      <p>I wish you get everything your heart wishes for.</p>
 
-Even from a distance, I'll be wishing you the best. I hope life gives you a thousand reasons to smile and everything your heart wishes for.
+      <p>I don't know whether this little surprise is special to you or not, but today is very special to me.</p>
 
-Take care of yourself. Keep smiling and never stop chasing your dreams. You deserve beautiful things in life. ❤️
+      <p>Do you know something? After we started our relationship, I celebrated your birthday with you only once. After that, because of our arguments, things changed, we stopped talking, and I wasn't there with you anymore.</p>
 
-With the same affection, countless prayers and lots of good wishes. ❤️
-  </div>
-  <button onclick="nextScene()">Continue ❤️</button>
- </div>
-</section>
+      <p>Honestly, I always wished I could be with you on your special day, celebrate with you, see you smile and make beautiful memories together.</p>
 
-<!-- 9. FINAL -->
-<section class="scene" id="scene9">
- <div class="card">
-  <h1>Once again...</h1>
-  <h1>Happy Birthday Kanna! ❤️</h1>
-  <p>
-   Keep smiling. Keep shining.
-   May beautiful things find their way to you.
-  </p>
-  <p>With lots of affection and good wishes. ❤️</p>
-  <button onclick="replay()">Replay Surprise ↻</button>
- </div>
-</section>
+      <p>But I don't know when I'll get that chance again. I don't know when I'll be able to celebrate your birthday with you.</p>
 
-<!-- AUDIO FILES -->
-<audio id="violin" preload="auto" loop
- src="vidssave.com Kannathil Muthamittal _ Sabareesh Prabhaker _ A R Rahman _ Medley violin cover 128KBPS.mp3"></audio>
+      <p>Still, even from a distance, I wanted to make this day a little special for you in my own way.</p>
 
-<audio id="voice" preload="auto"
- src="my-voice.mp3"></audio>
+      <p>And Kanna, don't worry about anything. Even if everyone leaves, I'll still wish you well. If someday you feel like coming back, you can come whenever you want. I'll welcome you with the same care and affection.</p>
+
+      <p>But I won't force you. If you want to come, I'll welcome you. If you choose to leave, I won't force you to stay in my life. It's your choice, and I'll respect it.</p>
+
+      <p>I've made a decision that I won't disturb you anymore. I'm sorry if my messages or wishes have ever disturbed you. I just wanted to wish you on this special day because it means a lot to me.</p>
+
+      <p>You're the best to me, Kanna. No matter what happens, you'll always be someone special to me.</p>
+
+      <p>I don't expect anything from you. I simply hope you're happy, wherever life takes you.</p>
+
+      <p>Once again, Happy Birthday, Kanna!</p>
+
+      <p>May you receive all the happiness, peace, success and beautiful things you deserve.</p>
+
+      <p>Take care of yourself. Keep smiling. 🌙🤍</p>
+    </div>
+
+    <button class="main-button" onclick="showScreen('final')">One Last Thing</button>
+  </section>
+
+  <!-- 7. FINAL MESSAGE -->
+  <section id="final" class="screen">
+    <div class="eyebrow">A wish that will always be sincere</div>
+    <h1>Happy Birthday,<br><span class="gold">Kanna!</span></h1>
+    <p class="subtitle">
+      May life be gentle with you.<br>
+      May your dreams find their way to you.<br>
+      And may you always have reasons to smile.
+    </p>
+    <div class="final-signature">With care, always. 🤍</div>
+    <button class="main-button" onclick="replaySurprise()">Replay the Surprise</button>
+  </section>
+
+</main>
 
 <script>
-const photos=[
- "IMG_20261214_133044_648.jpg",
- "621200583_18072297863576839_8903775358731337947_n.webp",
- "621267239_18033412502779783_2107251638452446564_n.jpg",
- "623934928_18111577708653220_5137335928974786897_n.webp",
- "808507469_18067050746779783_6359452674233852452_n.webp"
+/* AMBIENT UNIVERSE */
+const sky = document.getElementById('sky');
+
+for (let i = 0; i < 115; i++) {
+  const star = document.createElement('span');
+  star.className = 'ambient-star';
+  star.style.left = Math.random() * 100 + '%';
+  star.style.top = Math.random() * 100 + '%';
+  star.style.animationDelay = Math.random() * 4 + 's';
+  star.style.animationDuration = (2 + Math.random() * 4) + 's';
+  const size = 1 + Math.random() * 2;
+  star.style.width = size + 'px';
+  star.style.height = size + 'px';
+  sky.appendChild(star);
+}
+
+/* GENTLE OUTLINE HEARTS */
+let heartTimer;
+
+function createHeart() {
+  const heart = document.createElement('span');
+  heart.className = 'falling-heart';
+  heart.textContent = '♡';
+  heart.style.left = Math.random() * 100 + '%';
+  heart.style.fontSize = (12 + Math.random() * 15) + 'px';
+  heart.style.animationDuration = (9 + Math.random() * 8) + 's';
+  sky.appendChild(heart);
+  setTimeout(() => heart.remove(), 18000);
+}
+
+function startHearts() {
+  if (heartTimer) clearInterval(heartTimer);
+  heartTimer = setInterval(createHeart, 850);
+  for (let i = 0; i < 8; i++) {
+    setTimeout(createHeart, i * 300);
+  }
+}
+
+/* OCCASIONAL SHOOTING STARS */
+let shootingTimer = setInterval(() => {
+  const shooting = document.createElement('span');
+  shooting.className = 'shooting-star';
+  shooting.style.left = (25 + Math.random() * 80) + '%';
+  shooting.style.top = (5 + Math.random() * 45) + '%';
+  sky.appendChild(shooting);
+  setTimeout(() => shooting.remove(), 1600);
+}, 9000);
+
+/* SCREEN NAVIGATION */
+const screenIds = ['opening', 'countdown', 'birthday', 'moon', 'memories', 'letter', 'final'];
+
+function showScreen(id) {
+  screenIds.forEach(screenId => {
+    document.getElementById(screenId).classList.remove('active');
+  });
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* COUNTDOWN */
+let countdownTimer;
+
+function beginSurprise() {
+  showScreen('countdown');
+  let number = 3;
+  const numberBox = document.getElementById('countNumber');
+  numberBox.textContent = number;
+
+  if (countdownTimer) clearInterval(countdownTimer);
+
+  countdownTimer = setInterval(() => {
+    number--;
+
+    if (number > 0) {
+      numberBox.textContent = number;
+      numberBox.style.animation = 'none';
+      void numberBox.offsetWidth;
+      numberBox.style.animation = 'countPulse .9s ease';
+    } else {
+      clearInterval(countdownTimer);
+      revealBirthday();
+    }
+  }, 1000);
+}
+
+/* MUSIC + VOICE BEGIN TOGETHER AT THE BIRTHDAY REVEAL */
+const music = document.getElementById('music');
+const voice = document.getElementById('voice');
+const audioHelp = document.getElementById('audioHelp');
+
+function playBirthdayAudio() {
+  music.volume = 0.28;
+  voice.volume = 1;
+
+  music.currentTime = 0;
+  voice.currentTime = 0;
+
+  const musicPromise = music.play();
+  const voicePromise = voice.play();
+
+  Promise.allSettled([musicPromise, voicePromise]).then(results => {
+    const failed = results.some(result => result.status === 'rejected');
+    audioHelp.style.display = failed ? 'inline-block' : 'none';
+  });
+}
+
+function startAudioAgain() {
+  playBirthdayAudio();
+  audioHelp.style.display = 'none';
+}
+
+function revealBirthday() {
+  showScreen('birthday');
+  startHearts();
+  playBirthdayAudio();
+}
+
+/* FIVE PHOTO MEMORIES */
+const memories = [
+  {
+    photo: 'IMG_20261214_133044_648.jpg',
+    message: 'Some memories are little treasures that stay with us. 🤍'
+  },
+  {
+    photo: '621200583_18072297863576839_8903775358731337947_n.webp',
+    message: 'A beautiful moment, kept safe among the stars.'
+  },
+  {
+    photo: '621267239_18033412502779783_2107251638452446564_n.jpg',
+    message: 'Some moments may pass, but their memories remain.'
+  },
+  {
+    photo: '623934928_18111577708653220_5137335928974786897_n.webp',
+    message: 'A little memory, with a special place in my heart.'
+  },
+  {
+    photo: '808507469_18067050746779783_6359452674233852452_n.webp',
+    message: 'And one more little star, just for you. ✨'
+  }
 ];
 
-const captions=[
- "A special memory ❤️",
- "A little moment to remember 💗",
- "Keep smiling, Kanna ❤️",
- "A day worth celebrating 🌹",
- "Wishing you beautiful days ahead ❤️"
-];
+const discovered = new Set();
+const memoryDisplay = document.getElementById('memoryDisplay');
 
-let currentScene=1;
-let photoIndex=0;
-let countdownRunning=false;
-let effectsStarted=false;
-let audioStarted=false;
+function openMemory(index) {
+  const starButton = document.getElementById('star' + index);
+  if (discovered.has(index)) return;
 
-const violin=document.getElementById("violin");
-const voice=document.getElementById("voice");
+  discovered.add(index);
+  starButton.classList.add('opened');
+  starButton.disabled = true;
 
-function showScene(n){
- document.querySelectorAll(".scene").forEach(s=>
-  s.classList.remove("active")
- );
- document.getElementById("scene"+n).classList.add("active");
- currentScene=n;
-}
+  /* Star burst */
+  const icon = starButton.querySelector('.star-icon');
+  icon.textContent = '✦';
+  icon.animate([
+    { transform: 'scale(1)', opacity: 1, filter: 'brightness(1)' },
+    { transform: 'scale(2.2)', opacity: 0, filter: 'brightness(3)' },
+    { transform: 'scale(.7)', opacity: 1, filter: 'brightness(1.5)' }
+  ], { duration: 750, easing: 'ease-out' });
 
-function nextScene(){
- if(currentScene<9) showScene(currentScene+1);
-}
+  /* Floating sparkle particles */
+  for (let i = 0; i < 14; i++) {
+    const particle = document.createElement('span');
+    particle.textContent = '✧';
+    particle.style.position = 'fixed';
+    particle.style.zIndex = '10';
+    particle.style.pointerEvents = 'none';
+    particle.style.left = '50%';
+    particle.style.top = '50%';
+    particle.style.color = '#f5e7c6';
+    particle.style.fontSize = (10 + Math.random() * 12) + 'px';
+    document.body.appendChild(particle);
 
-function beginCountdown(){
- if(countdownRunning)return;
- countdownRunning=true;
+    const angle = Math.random() * Math.PI * 2;
+    const distance = 45 + Math.random() * 110;
 
- showScene(2);
-
- // Begin loading audio during the user's button interaction.
- // Keep both tracks silent until the reveal.
- violin.volume=0;
- voice.volume=1;
-
- violin.play().then(()=>{
-  violin.pause();
-  violin.currentTime=0;
- }).catch(()=>{});
-
- let n=3;
- document.getElementById("countdown").textContent=n;
-
- const timer=setInterval(()=>{
-  n--;
-  if(n>0){
-   document.getElementById("countdown").textContent=n;
-  }else{
-   clearInterval(timer);
-   showScene(3);
-   startEffects();
-   startBirthdayAudio();
-   countdownRunning=false;
-  }
- },1000);
-}
-
-function startBirthdayAudio(){
- if(audioStarted)return;
- audioStarted=true;
-
- voice.volume=1;
- violin.volume=0.12;
-
- // Attempt to start both together.
- Promise.allSettled([
-  voice.play(),
-  violin.play()
- ]).then(results=>{
-  if(results[0].status==="rejected"){
-   console.log("Voice playback needs a user tap.");
-  }
-  if(results[1].status==="rejected"){
-   console.log("Violin playback needs a user tap.");
-  }
- });
-}
-
-// Voice-aware volume control using audio analysis.
-// The violin stays soft while the voice is audible.
-let audioContext=null;
-let analyser=null;
-let voiceSource=null;
-let audioData=null;
-let duckingStarted=false;
-
-function setupDucking(){
- if(duckingStarted)return;
- duckingStarted=true;
-
- try{
-  const AudioContextClass=
-   window.AudioContext||window.webkitAudioContext;
-  if(!AudioContextClass)return;
-
-  audioContext=new AudioContextClass();
-  analyser=audioContext.createAnalyser();
-  analyser.fftSize=512;
-  audioData=new Uint8Array(analyser.frequencyBinCount);
-
-  voiceSource=audioContext.createMediaElementSource(voice);
-  voiceSource.connect(analyser);
-  analyser.connect(audioContext.destination);
-
-  audioContext.resume();
-  monitorVoice();
- }catch(e){
-  console.log("Audio analysis unavailable:",e);
- }
-}
-
-function monitorVoice(){
- if(!analyser)return;
-
- analyser.getByteTimeDomainData(audioData);
- let sum=0;
-
- for(let i=0;i<audioData.length;i++){
-  const sample=(audioData[i]-128)/128;
-  sum+=sample*sample;
- }
-
- const rms=Math.sqrt(sum/audioData.length);
- const speaking=rms>0.025;
-
- const target=speaking?0.10:0.22;
- violin.volume += (target-violin.volume)*0.12;
-
- requestAnimationFrame(monitorVoice);
-}
-
-voice.addEventListener("play",setupDucking);
-
-function replayMessage(){
- voice.currentTime=0;
- violin.currentTime=0;
- voice.volume=1;
- violin.volume=0.12;
-
- Promise.allSettled([voice.play(),violin.play()]);
-}
-
-function pauseMusic(){
- voice.pause();
- violin.pause();
-}
-
-function updatePhoto(){
- const img=document.getElementById("galleryImage");
- img.style.opacity=0;
-
- setTimeout(()=>{
-  img.src=photos[photoIndex];
-  document.getElementById("photoNumber").textContent=
-   "Photo "+(photoIndex+1)+" of "+photos.length;
-  document.getElementById("caption").textContent=
-   captions[photoIndex];
-  img.style.opacity=1;
- },250);
-}
-
-function nextPhoto(){
- photoIndex=(photoIndex+1)%photos.length;
- updatePhoto();
-}
-
-function previousPhoto(){
- photoIndex=(photoIndex-1+photos.length)%photos.length;
- updatePhoto();
-}
-
-document.getElementById("galleryImage").addEventListener("error",()=>{
- document.getElementById("caption").textContent=
- "Photo not found. Check the image filename.";
-});
-
-function startEffects(){
- if(effectsStarted)return;
- effectsStarted=true;
-
- setInterval(()=>{
-  if(!effectsStarted)return;
-
-  const item=document.createElement("div");
-  item.className="falling";
-
-  const symbols=["❤️","💗","🌹","💕","🌸"];
-  item.textContent=symbols[
-   Math.floor(Math.random()*symbols.length)
-  ];
-
-  item.style.left=Math.random()*100+"vw";
-  item.style.fontSize=(16+Math.random()*20)+"px";
-  item.style.animationDuration=(5+Math.random()*5)+"s";
-
-  document.body.appendChild(item);
-  setTimeout(()=>item.remove(),11000);
- },350);
-}
-
-function replay(){
- pauseMusic();
- audioStarted=false;
- effectsStarted=false;
- photoIndex=0;
- updatePhoto();
- showScene(1);
-}
-</script>
-
-</body>
-</html>
+    particle.an
