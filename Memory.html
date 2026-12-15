@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#24142f">
+<title>A Thousand Little Moments ♡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#382342;--plum:#4b2b55;--rose:#d98eaa;--pink:#f8dce8;--lav:#e9def5;--cream:#fffafc}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:Montserrat,Arial,sans-serif;background:radial-gradient(circle at 20% 15%,#fff8fc 0,#f9e5ef 32%,#e9ddf4 72%,#d9c9e8 100%);overflow-x:hidden}
+button{font:inherit}
+#petals{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.petal{position:absolute;top:-35px;color:#d887a7;opacity:.55;animation:fall linear forwards;text-shadow:0 0 10px #fff}
+@keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(540deg);opacity:0}}
+.screen{display:none;position:relative;z-index:1;min-height:100vh;padding:28px 18px;align-items:center;justify-content:center}
+.screen.active{display:flex}
+.panel{width:min(900px,100%);padding:clamp(26px,6vw,58px);text-align:center;border:1px solid rgba(255,255,255,.8);border-radius:28px;background:linear-gradient(145deg,rgba(255,255,255,.86),rgba(255,244,250,.76));box-shadow:0 24px 70px rgba(83,47,91,.16),inset 0 1px 0 #fff;backdrop-filter:blur(12px)}
+.eyebrow{font-size:.68rem;letter-spacing:.32em;text-transform:uppercase;color:#a46d91}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500}
+h1{font-size:clamp(3rem,9vw,6.5rem);line-height:.94;margin:18px 0;color:#56375f}
+h2{font-size:clamp(2.3rem,7vw,4.2rem);margin:10px 0 18px;color:#56375f}
+.script{font-family:"Great Vibes",cursive;color:#bd789b;font-size:clamp(2rem,5vw,3rem);margin:8px 0}
+.subtitle{max-width:590px;margin:0 auto 28px;line-height:1.9;color:#735d79;font-size:.9rem}
+button.primary,button.secondary{border:0;border-radius:999px;padding:14px 25px;cursor:pointer;transition:.25s;letter-spacing:.08em;font-size:.72rem;text-transform:uppercase}
+button.primary{color:white;background:linear-gradient(110deg,#9c668f,#ce8eaa);box-shadow:0 10px 24px rgba(155,96,137,.25)}
+button.secondary{color:#754e75;background:#f6e8f1;border:1px solid #ead2e2}
+button:hover{transform:translateY(-2px);filter:brightness(1.03)}
+.ornament{font-size:1.5rem;letter-spacing:.5em;color:#c58ba9;margin:18px 0}
+.chapter-card{max-width:650px;margin:auto;padding:34px 24px;border:1px solid #ead7e8;border-radius:22px;background:rgba(255,255,255,.64)}
+.chapter-number{font-size:.7rem;letter-spacing:.3em;color:#a8799b;text-transform:uppercase}
+.book-shell{width:min(900px,100%);margin:auto}
+.book-top{text-align:center;margin-bottom:18px}
+.book-top .eyebrow{margin-bottom:8px}
+.book{position:relative;min-height:430px;padding:clamp(24px,6vw,58px);border-radius:8px 24px 24px 8px;background:linear-gradient(110deg,#fffdfd 0%,#fff9fc 96%);box-shadow:0 22px 60px rgba(75,43,85,.2);border-left:9px solid #c48aa8}
+.book:before{content:"";position:absolute;left:12px;top:0;bottom:0;width:1px;background:#efdce8}
+.memory-kicker{font-size:.65rem;letter-spacing:.28em;text-transform:uppercase;color:#b17b9b}
+.memory-title{font-size:clamp(2rem,5vw,3rem);margin:12px 0 20px;color:#63466b}
+.memory-text{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(1.15rem,2.5vw,1.42rem);line-height:1.75;text-align:left;white-space:pre-line;color:#57445d}
+.book-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:22px;flex-wrap:wrap}
+.page-count{font-size:.72rem;color:#a07898;letter-spacing:.12em}
+.nav-buttons{display:flex;gap:10px}
+#musicControl{position:fixed;right:14px;top:14px;z-index:5;display:none}
+.music-pill{border:1px solid rgba(255,255,255,.8);background:rgba(255,255,255,.82);color:#795479;border-radius:999px;padding:10px 14px;font-size:.68rem;cursor:pointer;box-shadow:0 6px 20px #78507822}
+.end-note{font-family:"Cormorant Garamond",serif;font-size:1.35rem;line-height:1.8;color:#684f70;max-width:620px;margin:20px auto}
+.heartline{color:#c77fa0;letter-spacing:.4em;margin:18px}
+@media(max-width:560px){.screen{padding:18px 12px}.panel{border-radius:22px}.book{min-height:0;padding:28px 23px 30px}.book-footer{justify-content:center}.page-count{width:100%;text-align:center}.nav-buttons button{padding:12px 18px}}
+</style>
+</head>
+<body>
+<div id="petals" aria-hidden="true"></div>
+
+<audio id="bgMusic" loop preload="auto">
+  <source src="vidssave.com Snehithane instrumental cover 128KBPS.mp3" type="audio/mpeg">
+</audio>
+<button id="musicControl" class="music-pill" onclick="toggleMusic()">Ⅱ Pause Music</button>
+
+<section id="welcome" class="screen active">
+  <div class="panel">
+    <div class="eyebrow">A little book of memories</div>
+    <div class="ornament">✧ ♡ ✧</div>
+    <h1>A Thousand<br>Little Moments</h1>
+    <p class="script">Our story, kept in my heart</p>
+    <p class="subtitle">Some memories may be small to the world, but they mean everything to the heart that keeps them.</p>
+    <button class="primary" onclick="showChapter()">Step Into Our Story</button>
+    <div class="ornament">❀ ✧ ❀</div>
+  </div>
+</section>
+
+<section id="chapter" class="screen">
+  <div class="panel">
+    <div class="eyebrow">The first pages of us</div>
+    <div class="chapter-card">
+      <div class="chapter-number">Chapter One</div>
+      <h2>Our School Days</h2>
+      <p class="script">Where it all began...</p>
+      <p class="subtitle">A collection of little moments, silly fights, hidden feelings and memories I still carry.</p>
+      <button class="primary" onclick="openChapter()">Open the Memory Book</button>
+    </div>
+  </div>
+</section>
+
+<section id="bookScreen" class="screen">
+  <div class="book-shell">
+    <div class="book-top">
+      <div class="eyebrow">Chapter One · Our School Days</div>
+      <div class="script">For you, Kanna ♡</div>
+    </div>
+    <article class="book">
+      <div class="memory-kicker" id="memoryKicker">A memory to keep</div>
+      <h2 class="memory-title" id="memoryTitle"></h2>
+      <div class="memory-text" id="memoryText"></div>
+      <div class="book-footer">
+        <div class="page-count" id="pageCount"></div>
+        <div class="nav-buttons">
+          <button class="secondary" id="prevBtn" onclick="changePage(-1)">← Previous</button>
+          <button class="primary" id="nextBtn" onclick="changePage(1)">Next Memory →</button>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="ending" class="screen">
+  <div class="panel">
+    <div class="ornament">✧ ♡ ✧</div>
+    <div class="eyebrow">The pages don't end here</div>
+    <h2>To Be Continued...</h2>
+    <p class="end-note">This isn't the end of our story. There's still another chapter waiting. And I'll tell you about that in the next chapter. Because our story didn't end when school ended.</p>
+    <div class="heartline">♡ ❀ ♡</div>
+    <button class="secondary" onclick="restartBook()">Read Our Memories Again</button>
+  </div>
+</section>
+
+<script>
+const memories = [
+{
+ title:"The Day We First Met",
+ text:`Kanna, do you remember the day we first met? It was August 28, 2015, at 10:35 AM. I still remember that date and time because it became the beginning of so many little memories.
+
+At first, you called me “Akka” for a few days. And then, suddenly, you started calling me by my name. I accepted it normally, without thinking too much about it. I had no idea that this simple beginning would become such a special part of my life.
+
+That was the beginning of our story at school.`
+},
+{
+ title:"From Classmates to Best Friends",
+ text:`Slowly, we became friends. Then we became closer, and before I knew it, you had become my best friend.
+
+We were both class leaders, always having something to do and something to say. We shared so many little moments in our classroom.
+
+And there is one thing I never told you properly: I fell for you at first sight. Maybe you never noticed it, but that feeling was quietly there from the beginning.`
+},
+{
+ title:"Your First Proposal",
+ text:`Do you remember when you proposed to me in 4th class? I rejected you. But even after that, our friendship continued normally.
+
+At that age, I didn't really understand what to do with those feelings or how to express them. We continued talking and being friends as if nothing had changed.
+
+That moment became one of the early chapters of our school story.`
+},
+{
+ title:"The Feelings I Didn't Understand",
+ text:`In 5th class, I still didn't understand my own feelings properly. One day, Lakshmi Bai told me that you had proposed to our classmate Suvarna.
+
+I became angry. I ignored you and fought with you. That was when I started realising that maybe my feelings for you were more than friendship.
+
+I had planned to propose to you, but the next day I had stomach pain and didn't come to school. When Lakshmi Bai told me what had happened, my heart broke.
+
+After that, you proposed to me many times. I rejected you every time, even though deep down I wanted to accept. I didn't know how to say what I really felt.`
+},
+{
+ title:"Our Little Classroom Adventures",
+ text:`Kanna, our school days were full of little competitions and secret conversations.
+
+During exams, we copied, and we always challenged each other to get the first rank. Most of the time I got first rank, and sometimes you did. We never missed a chance to compete with each other.
+
+We also wrote chats in our books and exchanged notes. Those tiny conversations felt so exciting at the time.
+
+They may look like ordinary school memories now, but I still remember how special those little moments were.`
+},
+{
+ title:"The Great Classroom Escape",
+ text:`Do you remember that incident with me, you, Siddhu and Bhavana?
+
+We were talking about who loved whom. Siddhu said that he loved Heena, but Heena overheard it and complained to our class teacher, Priyanka teacher.
+
+When teacher called us, all of us became nervous. I quickly changed the subject and led everyone to follow along. Somehow, teacher believed it!
+
+I think that was one of those moments when my habit of taking the lead and finding a way out of trouble really showed. Even now, remembering it makes me smile.`
+},
+{
+ title:"My First Dance",
+ text:`Kanna, do you remember our 5th class farewell? I danced for the first time to “Gopikamma Charudu”.
+
+It was my first time dancing, so I was expecting you to compliment me. But instead, you teased me and said, “Mi dance break dance laga vundhi.”
+
+I became furious because I had hoped you would appreciate my dance. I complained to our class teacher, and she scolded you. But you continued teasing me.
+
+Finally, I replied, “Nenu adhi ayina chesa nuv adhi kuda cheyaledhu gaa.”
+
+That was my first dance, and your teasing became part of the memory too!`
+},
+{
+ title:"Our Krishna and Gopika Dance",
+ text:`Kanna, this is one of my most precious school memories. Do you remember our anniversary celebration? You were Krishna, and I was Gopika.
+
+Honestly, I didn't want to dance with you because of what had happened with the proposal. But somehow, I ended up dancing with you anyway. And do you know what made me even more furious? You were dancing with the other Gopikas too! 😂
+
+I never told you that I was upset. But Kanna, there's something else about that dance that you never knew.
+
+I was actually so happy dancing with you. I didn't express my feelings, not even a little. But inside my heart, I was so excited and happy.
+
+And then, while we were dancing, you took my hand and spun me around. Kanna… at that moment, it felt like the whole world had stopped. I couldn't see anything else. I didn't notice anyone around me. My eyes were on you, and for those few seconds, it felt like you were the only person in the entire world.
+
+It sounds like a scene from a movie, doesn't it? But I'm not describing a movie scene. I'm telling you exactly what I felt that day.
+
+I was hiding my happiness behind a normal expression, while my heart was holding on to one of its happiest moments. I'll always remember how I felt.
+
+Because that wasn't just a dance for me. It was one of my most precious school memories.`
+},
+{
+ title:"The Days We Couldn't Say It",
+ text:`After 5th class ended, things slowly changed, and we stopped talking.
+
+In 6th class, you proposed to me many times, and I rejected you every time. I told myself I didn't want to talk to you, but somehow I couldn't control myself. Whenever we spoke, I ended up fighting with you.
+
+You also stopped coming to school regularly. I felt upset and found myself waiting every day, hoping you would come. Whenever you did come, I felt so happy and excited inside. I wanted to talk to you, but I would ignore you instead.
+
+You tried to talk to me, and somehow we would end up arguing again.
+
+There was also that girls-versus-boys rivalry. We completely stopped talking, but I still wanted your attention every day. I kept waiting for you to notice me.
+
+Later, I started targeting the boys, and with the help of our Hindi teacher, I found ways to tease them. Those days were full of arguments, silly fights and feelings I didn't know how to express.
+
+And then school ended, and we went our separate ways.
+
+This isn't the end of our story. There's still another chapter waiting. And I'll tell you about that in the next chapter. Because our story didn't end when school ended.`
+}
+];
+
+let currentPage = 0;
+let petalsTimer = null;
+const audio = document.getElementById("bgMusic");
+
+function showScreen(id){
+  document.querySelectorAll(".screen").forEach(screen => screen.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+function showChapter(){ showScreen("chapter"); }
+function openChapter(){
+  currentPage = 0;
+  renderPage();
+  showScreen("bookScreen");
+  document.getElementById("musicControl").style.display = "block";
+  startMusic();
+}
+function startMusic(){
+  audio.play().then(() => updateMusicButton()).catch(() => {
+    updateMusicButton();
+  });
+}
+function toggleMusic(){
+  if(audio.paused){ audio.play().then(updateMusicButton).catch(updateMusicButton); }
+  else { audio.pause(); updateMusicButton(); }
+}
+function updateMusicButton(){
+  document.getElementById("musicControl").textContent = audio.paused ? "▶ Play Music" : "Ⅱ Pause Music";
+}
+audio.addEventListener("play", updateMusicButton);
+audio.addEventListener("pause", updateMusicButton);
+
+function renderPage(){
+  const memory = memories[currentPage];
+  document.getElementById("memoryKicker").textContent = `Memory ${currentPage + 1}`;
+  document.getElementById("memoryTitle").textContent = memory.title;
+  document.getElementById("memoryText").textContent = memory.text;
+  document.getElementById("pageCount").textContent = `${currentPage + 1} / ${memories.length}`;
+  document.getElementById("prevBtn").style.visibility = currentPage === 0 ? "hidden" : "visible";
+  document.getElementById("nextBtn").textContent = currentPage === memories.length - 1 ? "Finish Chapter →" : "Next Memory →";
+}
+function changePage(direction){
+  const next = currentPage + direction;
+  if(next < 0) return;
+  if(next >= memories.length){ showScreen("ending"); return; }
+  currentPage = next;
+  renderPage();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function restartBook(){
+  currentPage = 0;
+  renderPage();
+  showScreen("bookScreen");
+}
+function makePetal(){
+  const layer = document.getElementById("petals");
+  const p = document.createElement("span");
+  p.className = "petal";
+  p.textContent = ["✿","❀","♡","✧"][Math.floor(Math.random()*4)];
+  p.style.left = Math.random()*100 + "vw";
+  p.style.fontSize = (10 + Math.random()*14) + "px";
+  p.style.setProperty("--drift", (Math.random()*150-75) + "px");
+  p.style.animationDuration = (8 + Math.random()*8) + "s";
+  layer.appendChild(p);
+  setTimeout(() => p.remove(), 17000);
+}
+for(let i=0;i<12;i++) setTimeout(makePetal,i*350);
+setInterval(makePetal,850);
+</script>
+</body>
+</html>
