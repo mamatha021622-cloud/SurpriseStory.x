@@ -1,0 +1,917 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#310d26">
+<title>A Journey Called Love ♡</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --wine:#310d26;
+  --burgundy:#571b3b;
+  --pink:#e8a8bd;
+  --gold:#d6b46d;
+  --cream:#fff1e9;
+  --ink:#482237;
+}
+
+* { box-sizing:border-box; }
+
+html { scroll-behavior:smooth; }
+
+body {
+  margin:0;
+  min-height:100vh;
+  overflow-x:hidden;
+  color:var(--cream);
+  font-family:'Playfair Display',serif;
+  background:
+    radial-gradient(ellipse at 15% 15%,#71314f 0%,transparent 38%),
+    radial-gradient(ellipse at 85% 75%,#642443 0%,transparent 42%),
+    linear-gradient(145deg,#21091d,#45132f,#270b22);
+}
+
+body::before,
+body::after {
+  content:"";
+  position:fixed;
+  width:320px;
+  height:320px;
+  border-radius:50%;
+  filter:blur(90px);
+  opacity:.16;
+  pointer-events:none;
+  z-index:0;
+  animation:glowMove 12s ease-in-out infinite alternate;
+}
+
+body::before {
+  background:#ed8eb4;
+  top:10%;
+  left:-150px;
+}
+
+body::after {
+  background:#d6b46d;
+  bottom:0;
+  right:-160px;
+  animation-delay:-5s;
+}
+
+@keyframes glowMove {
+  from { transform:translate(0,0) scale(.9); }
+  to { transform:translate(60px,-40px) scale(1.2); }
+}
+
+/* Falling hearts */
+#hearts {
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:20;
+}
+
+.heart {
+  position:absolute;
+  top:-60px;
+  color:#f2a9c0;
+  opacity:0;
+  text-shadow:0 0 8px #f3a2bd,0 0 18px #e88cad;
+  animation:heartFall linear infinite;
+  will-change:transform;
+}
+
+@keyframes heartFall {
+  0% {
+    transform:translate3d(0,-8vh,0) rotate(0deg);
+    opacity:0;
+  }
+  12% { opacity:.75; }
+  80% { opacity:.65; }
+  100% {
+    transform:translate3d(var(--drift),112vh,0) rotate(var(--spin));
+    opacity:0;
+  }
+}
+
+/* Golden sparkles */
+#sparkles {
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:1;
+  overflow:hidden;
+}
+
+.sparkle {
+  position:absolute;
+  color:#f4d99b;
+  font-size:10px;
+  opacity:0;
+  text-shadow:0 0 12px #f7dca0;
+  animation:twinkle 4s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%,100% { opacity:0; transform:scale(.5); }
+  50% { opacity:.8; transform:scale(1.5); }
+}
+
+.container {
+  width:min(900px,92%);
+  margin:auto;
+  padding:25px 0 50px;
+  position:relative;
+  z-index:2;
+}
+
+.top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+}
+
+.brand {
+  color:var(--gold);
+  font-size:12px;
+  letter-spacing:3px;
+}
+
+button {
+  cursor:pointer;
+  font-family:inherit;
+  -webkit-tap-highlight-color:transparent;
+}
+
+.music,.nav,.open {
+  color:var(--cream);
+  border:1px solid rgba(214,180,109,.8);
+  background:rgba(255,255,255,.07);
+  border-radius:30px;
+  padding:12px 19px;
+  transition:all .35s ease;
+  backdrop-filter:blur(8px);
+}
+
+.music:hover,.nav:hover {
+  background:rgba(232,168,189,.2);
+  box-shadow:0 0 20px rgba(232,168,189,.2);
+  transform:translateY(-2px);
+}
+
+button:focus-visible {
+  outline:2px solid var(--gold);
+  outline-offset:4px;
+}
+
+/* Welcome */
+.hero {
+  text-align:center;
+  padding:90px 10px;
+  transform-origin:center;
+  animation:heroReveal 1.5s ease both;
+}
+
+@keyframes heroReveal {
+  from { opacity:0; transform:translateY(25px) scale(.97); }
+  to { opacity:1; transform:translateY(0) scale(1); }
+}
+
+.moon {
+  color:var(--gold);
+  font-size:44px;
+  text-shadow:0 0 12px var(--gold),0 0 35px #d6b46d;
+  animation:moonPulse 3s ease-in-out infinite;
+}
+
+@keyframes moonPulse {
+  0%,100% { transform:scale(1); }
+  50% { transform:scale(1.13); }
+}
+
+.script {
+  font-family:'Great Vibes',cursive;
+  color:var(--pink);
+  font-size:clamp(48px,8vw,75px);
+  margin:15px 0;
+  text-shadow:0 0 25px rgba(232,168,189,.3);
+}
+
+h1 {
+  font:500 clamp(32px,7vw,55px) 'Cormorant Garamond',serif;
+  color:var(--cream);
+  margin:0;
+}
+
+.subtitle {
+  line-height:1.9;
+  color:#e9cbd8;
+  max-width:500px;
+  margin:20px auto 30px;
+}
+
+.open {
+  padding:16px 32px;
+  background:linear-gradient(120deg,#8b3659,#bd6c89);
+  box-shadow:0 0 25px rgba(163,75,112,.5);
+  font-size:16px;
+  position:relative;
+  overflow:hidden;
+}
+
+.open::before {
+  content:"";
+  position:absolute;
+  top:0;
+  left:-100%;
+  width:60%;
+  height:100%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.3),transparent);
+  transform:skewX(-20deg);
+  transition:left .7s ease;
+}
+
+.open:hover::before { left:150%; }
+
+.open:hover {
+  transform:translateY(-4px) scale(1.03);
+  box-shadow:0 0 35px rgba(232,168,189,.55);
+}
+
+/* Book */
+.book {
+  display:none;
+  perspective:1400px;
+}
+
+.book.show {
+  display:block;
+  animation:bookOpen 1.25s cubic-bezier(.2,.8,.2,1) both;
+}
+
+@keyframes bookOpen {
+  0% {
+    opacity:0;
+    transform:rotateY(-18deg) translateY(35px) scale(.94);
+    filter:blur(5px);
+  }
+  60% { opacity:1; filter:blur(0); }
+  100% {
+    opacity:1;
+    transform:rotateY(0) translateY(0) scale(1);
+  }
+}
+
+.heading {
+  text-align:center;
+  padding:35px 5px;
+  animation:headingReveal 1s .4s both;
+}
+
+@keyframes headingReveal {
+  from { opacity:0; transform:translateY(20px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+.heading small {
+  color:var(--gold);
+  letter-spacing:4px;
+}
+
+.heading h2 {
+  font:500 clamp(35px,7vw,55px) 'Cormorant Garamond',serif;
+  color:var(--pink);
+  margin:12px 0;
+  text-shadow:0 0 20px rgba(232,168,189,.2);
+}
+
+.heading p {
+  color:#e9cbd8;
+  line-height:1.8;
+}
+
+/* Memory card */
+.memory {
+  position:relative;
+  background:
+    radial-gradient(circle at top right,rgba(255,255,255,.8),transparent 35%),
+    linear-gradient(140deg,#fff8f1,#f7dfe5);
+  color:var(--ink);
+  border:2px solid var(--gold);
+  border-radius:14px;
+  padding:clamp(24px,5vw,48px);
+  margin:20px auto;
+  box-shadow:
+    0 15px 45px rgba(0,0,0,.3),
+    inset 0 0 25px rgba(255,255,255,.5);
+  max-width:750px;
+  line-height:1.9;
+  transform-style:preserve-3d;
+  overflow:hidden;
+}
+
+.memory::before {
+  content:"♡";
+  position:absolute;
+  top:12px;
+  right:22px;
+  color:rgba(160,75,112,.12);
+  font-size:65px;
+  font-family:'Great Vibes',cursive;
+  pointer-events:none;
+}
+
+.memory::after {
+  content:"";
+  position:absolute;
+  left:0;
+  top:0;
+  bottom:0;
+  width:5px;
+  background:linear-gradient(to bottom,transparent,var(--gold),transparent);
+  opacity:.7;
+}
+
+.memory.turn-in {
+  animation:pageIn .75s cubic-bezier(.2,.75,.25,1) both;
+}
+
+.memory.turn-out {
+  animation:pageOut .35s ease both;
+}
+
+@keyframes pageOut {
+  to {
+    opacity:0;
+    transform:rotateY(-12deg) translateX(-30px) scale(.98);
+    filter:blur(3px);
+  }
+}
+
+@keyframes pageIn {
+  0% {
+    opacity:0;
+    transform:rotateY(12deg) translateX(30px) scale(.98);
+    filter:blur(3px);
+  }
+  100% {
+    opacity:1;
+    transform:rotateY(0) translateX(0) scale(1);
+    filter:blur(0);
+  }
+}
+
+.date {
+  color:#a04b70;
+  letter-spacing:2px;
+  font-size:12px;
+  text-transform:uppercase;
+  position:relative;
+  z-index:1;
+}
+
+.memory h3 {
+  color:#7b3152;
+  font:600 clamp(28px,5vw,36px) 'Cormorant Garamond',serif;
+  margin:14px 0 22px;
+  position:relative;
+  z-index:1;
+}
+
+.memory p {
+  line-height:2;
+  font-size:16px;
+  position:relative;
+  z-index:1;
+  animation:textReveal .65s ease both;
+}
+
+.memory p:nth-of-type(2) { animation-delay:.06s; }
+.memory p:nth-of-type(3) { animation-delay:.12s; }
+.memory p:nth-of-type(4) { animation-delay:.18s; }
+.memory p:nth-of-type(5) { animation-delay:.24s; }
+.memory p:nth-of-type(6) { animation-delay:.30s; }
+.memory p:nth-of-type(7) { animation-delay:.36s; }
+.memory p:nth-of-type(8) { animation-delay:.42s; }
+.memory p:nth-of-type(9) { animation-delay:.48s; }
+.memory p:nth-of-type(10) { animation-delay:.54s; }
+
+@keyframes textReveal {
+  from { opacity:0; transform:translateY(10px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+.memory .quote {
+  color:#a04b70;
+  font-style:italic;
+  font-size:18px;
+  padding-left:15px;
+  border-left:2px solid #d6a0b4;
+}
+
+.signoff {
+  text-align:center;
+  font:38px 'Great Vibes',cursive;
+  color:#a04b70;
+  margin-top:28px;
+  animation:moonPulse 3s infinite;
+}
+
+.progress {
+  text-align:center;
+  color:var(--gold);
+  letter-spacing:3px;
+  font-size:12px;
+  margin:25px 10px;
+}
+
+.navigation {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  max-width:750px;
+  margin:auto;
+}
+
+.nav {
+  min-width:125px;
+}
+
+.nav:disabled {
+  opacity:.3;
+  cursor:not-allowed;
+  transform:none;
+}
+
+/* Ending */
+.ending {
+  text-align:center;
+  padding:75px 10px;
+}
+
+.ending[hidden] {
+  display:none !important;
+}
+
+.ending.show {
+  animation:headingReveal 1.3s ease both;
+}
+
+.ending h2 {
+  font:50px 'Great Vibes',cursive;
+  color:var(--pink);
+  text-shadow:0 0 20px rgba(232,168,189,.3);
+}
+
+.ending p {
+  line-height:1.9;
+  color:#f3dce6;
+}
+
+.divider {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:15px;
+  color:var(--gold);
+  margin:20px auto;
+  opacity:.8;
+}
+
+.divider::before,.divider::after {
+  content:"";
+  height:1px;
+  width:65px;
+  background:linear-gradient(90deg,transparent,var(--gold));
+}
+
+.divider::after {
+  background:linear-gradient(90deg,var(--gold),transparent);
+}
+
+@media(max-width:500px) {
+  .hero { padding:65px 5px; }
+  .brand { letter-spacing:1px; font-size:10px; }
+  .music { padding:10px 13px; font-size:12px; }
+  .nav { padding:11px 9px; font-size:12px; min-width:0; }
+  .memory p { font-size:15px; }
+  .heading { padding:28px 5px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    scroll-behavior:auto !important;
+    transition-duration:.01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="sparkles"></div>
+<div id="hearts"></div>
+
+<div class="container">
+
+<div class="top">
+  <div class="brand">A THOUSAND LITTLE MOMENTS ♡</div>
+  <button class="music" id="musicToggle" type="button">♫ Play Music</button>
+</div>
+
+<section class="hero" id="welcome">
+  <div class="moon">♡ ✧ ♡</div>
+  <div class="script">Our story continues...</div>
+  <h1>A Journey Called Love</h1>
+
+  <p class="subtitle">
+    Some journeys begin with a message.
+    Ours began with two old classmates
+    finding their way back to each other.
+  </p>
+
+  <button class="open" id="openBook" type="button">
+    Open Chapter Two ♡
+  </button>
+</section>
+
+<main class="book" id="book">
+
+  <div class="heading">
+    <small>CHAPTER TWO</small>
+    <h2>A Journey Called Love</h2>
+    <div class="divider">✧ ♡ ✧</div>
+    <p>Every little moment found a place in our story. ♡</p>
+  </div>
+
+  <article class="memory" id="memoryCard"></article>
+
+  <div class="progress" id="progress"></div>
+
+  <div class="navigation">
+    <button class="nav" id="prev" type="button">← Previous</button>
+    <button class="nav" id="next" type="button">Next Memory →</button>
+  </div>
+
+  <!-- Hidden until the last memory -->
+  <div class="ending" id="ending" hidden>
+    <div class="divider">✧ ♡ ✧</div>
+    <h2>To be continued...</h2>
+    <p>
+      From an unexpected Instagram message
+      to birthday surprises, little gifts,
+      firsts and midnight memories...
+    </p>
+    <p>There are still feelings I never told you.</p>
+    <p>Those belong to the next chapter. ♡</p>
+  </div>
+
+</main>
+</div>
+
+<audio id="bgMusic" loop preload="none">
+  <source src="vidssave.com Snehithane instrumental cover 128KBPS.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const memories = [
+{
+date:"July 26, 2022",
+title:"Our Unexpected Reunion 💌",
+body:`<p>Kanna,</p>
+<p>After all those school days, I never imagined that one day we would start talking again.</p>
+<p>On July 26, 2022, you messaged me on Instagram.</p>
+<p>I knew it was you, but I still asked:</p>
+<p class="quote">"Who are you?"</p>
+<p>You replied:</p>
+<p class="quote">"Nagur Basha."</p>
+<p>I asked:</p>
+<p class="quote">"Which Nagur Basha?"</p>
+<p>And you said:</p>
+<p class="quote">"Your classmate Nagur Basha."</p>
+<p>We started chatting normally, just like two old friends reconnecting.</p>
+<p>Then you asked whether I had a boyfriend. I said no.</p>
+<p>Without even realising it, we slowly started sharing our feelings. Our conversations became more special, and something between us began to change.</p>
+<p>Who knew that one Instagram message would become the beginning of a beautiful new chapter in our story?</p>`
+},
+{
+date:"Thursday, August 4, 2022 · 5:58 PM",
+title:"The Day I Proposed ❤️",
+body:`<p>Kanna,</p>
+<p>Thursday, August 4, 2022. At exactly 5:58 PM, I proposed to you.</p>
+<p>Yes! I was the one who proposed first. ❤️</p>
+<p>You accepted, and you were shocked. I still remember how that day marked a new direction in our friendship.</p>
+<p>I don't remember every word we exchanged afterwards, so I won't make up a conversation. But I will always remember the date and time.</p>
+<p>From classmates to friends, from friends to something more.</p>
+<p>5:58 PM became a special time in our story.</p>`
+},
+{
+date:"Our First Days Together",
+title:"Our First Call ☎️❤️",
+body:`<p>Kanna,</p>
+<p>Before we became a couple, we were comfortable with each other. We could talk, tease and fight just like we always had.</p>
+<p>But after we started dating, something funny happened. We suddenly became shy!</p>
+<p>You suggested that we should talk on a call first. I refused at first.</p>
+<p>But you kept asking me again and again, and finally, I called you.</p>
+<p>I was nervous. I didn't know what to talk about or how to begin.</p>
+<p>And then came our unforgettable conversation:</p>
+<p class="quote">"Nuvve cheppu!"<br>"No, nuvve cheppu!" 😂</p>
+<p>Both of us were waiting for the other person to speak first!</p>
+<p>We had known each other for years, but suddenly, talking on the phone as a couple felt completely different.</p>
+<p>Our first call might not have been a perfect conversation, but that awkward little beginning is one of the memories I still smile about.</p>`
+},
+{
+date:"December 16, 2022",
+title:"A Birthday Visit 🎂",
+body:`<p>Kanna,</p>
+<p>On December 16, 2022, you came to meet me near my house. It was your birthday!</p>
+<p>You brought me Dairy Milk chocolates. ❤️</p>
+<p>But I had a little surprise for you too.</p>
+<p>I gave you a cup with our pictures on it.</p>
+<p>It wasn't just an ordinary cup. It was personalised with our pictures, something that would remind you of us.</p>
+<p>It was your birthday, you brought me chocolates, and I gave you a little memory to keep.</p>
+<p>I hope you still remember that birthday visit.</p>`
+},
+{
+date:"July 12, 2023",
+title:"Our First Hug 😂❤️",
+body:`<p>Kanna,</p>
+<p>Do you remember July 12, 2023?</p>
+<p>That was the day I hugged you for the first time.</p>
+<p>I was the one who hugged you first!</p>
+<p>And your reaction was unforgettable. 😂</p>
+<p>You were completely shocked. You became silent and didn't respond at all.</p>
+<p>I still find that reaction so funny whenever I remember it.</p>
+<p>It was such a simple moment, but it became a special first in our journey.</p>`
+},
+{
+date:"March 1, 2024",
+title:"Your First Gift to Me ⌚❤️",
+body:`<p>Kanna,</p>
+<p>On March 1, 2024, you gave me a watch for my Intermediate first-year final examinations.</p>
+<p>I asked you to put the watch on my wrist.</p>
+<p>And guess what? Your hands were shaking and sweating! 😂❤️</p>
+<p>That little moment made the gift even more memorable.</p>
+<p>I still have that watch. I keep it on my teddy bear.</p>
+<p>Whenever I see it, I remember that day, your nervous hands and the first gift you gave me.</p>
+<p>It isn't just a watch anymore. It carries a memory of you.</p>`
+},
+{
+date:"March 3, 2024",
+title:"A Walk I'll Always Remember ❤️",
+body:`<p>Kanna,</p>
+<p>On March 3, 2024, we were walking beside each other, holding hands.</p>
+<p>And then you kissed my hand.</p>
+<p>It was such a small gesture, but it meant so much to me.</p>
+<p>I don't need a big occasion to remember that moment. The date itself brings it back.</p>
+<p>That hand kiss was one of my favourite moments with you.</p>
+<p>Sometimes, the smallest moments become the most precious memories.</p>`
+},
+{
+date:"March 9, 2024",
+title:"Our First Bike Ride 🏍️❤️",
+body:`<p>Kanna,</p>
+<p>On March 9, 2024, I had completed my exam and called you to pick me up.</p>
+<p>But you were sleeping! 😂</p>
+<p>The previous night, you had gone to the Shivaratri festival, so you were tired and sleeping.</p>
+<p>Still, you came to pick me up.</p>
+<p>And that day became special for another reason: it was the first time I sat on your bike.</p>
+<p>It was our first bike ride together, and I'll always remember it.</p>`
+},
+{
+date:"May 9, 2024 · Midnight",
+title:"Our First Midnight Meeting 🌙❤️",
+body:`<p>Kanna,</p>
+<p>We planned to meet near my house in the middle of the night.</p>
+<p>You came with Nagur Anna.</p>
+<p>I climbed over my house wall and came out to meet you.</p>
+<p>During the bike ride, I hugged you from behind.</p>
+<p>Your friend dropped us near my house, and we spent some time talking.</p>
+<p>We shared kisses and I'm out of breath but you didn't stop with my hand i shut your mouth but you said one last time and ended up 2 more kisses.</p>
+<p>I remember that it was getting late. I was laughing and telling you that we should stop and be mindful of the time.</p>
+<p>That midnight meeting became one of those unforgettable memories that has its own little place in our story.</p>`
+},
+{
+date:"May 22, 2024 · Midnight · My Birthday",
+title:"A Birthday I'll Never Forget 🎂❤️",
+body:`<p>Kanna,</p>
+<p>It was my birthday, May 22, 2024, and we had planned to meet at midnight.</p>
+<p>You came to pick me up, and we went inside your shop.</p>
+<p>We spent some time together, talking and enjoying that special midnight.</p>
+<p>After a while, you kissed me, and we shared a deeply personal moment.</p>
+<p>It was an important and personal first in my life, and I chose to share that moment with you.</p>
+<p>You made my birthday very special, and I have never forgotten that night.</p>
+<p>Usually, everyone receives gifts on their birthday. But here, something was different.</p>
+<p class="quote">It was my birthday, but I was the one who gave you a gift. ❤️</p>
+<p>It was not an ordinary birthday memory. It was something deeply personal that I will always remember.</p>
+<p><strong>You made my birthday unforgettable, and even today, that midnight holds a special place in my heart.</strong></p>`
+},
+{
+date:"May 29, 2024 · Midnight",
+title:"Another Midnight Meeting 🌙❤️",
+body:`<p>Kanna,</p>
+<p>Just a week later, on May 29, 2024, I planned another midnight meeting.</p>
+<p>You came and picked me up, and we went inside your shop again.</p>
+<p>We shared another private, affectionate moment together.</p>
+<p>Then you fed me papaya. ❤️</p>
+<p>You hugged me and kissed me.</p>
+<p>My legs were hurting, so you massaged them.</p>
+<p>That little act of care is something I remember too.</p>
+<p>It wasn't only about the big moments. It was also about those small things: feeding me, holding me close and taking care of me when I was tired.</p>
+<p>May 29, 2024. Another midnight, another memory added to our story.</p>`
+}
+];
+
+let current = 0;
+let isAnimating = false;
+let opened = false;
+
+const card = document.getElementById("memoryCard");
+const progress = document.getElementById("progress");
+const prev = document.getElementById("prev");
+const next = document.getElementById("next");
+const ending = document.getElementById("ending");
+const book = document.getElementById("book");
+const welcome = document.getElementById("welcome");
+const audio = document.getElementById("bgMusic");
+const musicToggle = document.getElementById("musicToggle");
+
+function renderMemory(animate = false) {
+  const m = memories[current];
+
+  card.innerHTML = `
+    <div class="date">${m.date}</div>
+    <h3>${m.title}</h3>
+    ${m.body}
+    <div class="signoff">♡</div>
+  `;
+
+  if (animate) {
+    card.classList.remove("turn-out","turn-in");
+    void card.offsetWidth;
+    card.classList.add("turn-in");
+  }
+
+  progress.textContent =
+    `MEMORY ${current + 1} OF ${memories.length}`;
+
+  prev.disabled = current ==    0;
+
+  next.textContent =
+    current === memories.length - 1
+      ? "Back to First Memory ↻"
+      : "Next Memory →";
+
+  ending.hidden = current !== memories.length - 1;
+
+  if (!ending.hidden) {
+    ending.classList.remove("show");
+    void ending.offsetWidth;
+    ending.classList.add("show");
+  }
+}
+
+function changeMemory(direction) {
+  if (isAnimating) return;
+
+  isAnimating = true;
+  card.classList.remove("turn-in");
+  card.classList.add("turn-out");
+
+  setTimeout(() => {
+    if (direction === "next") {
+      if (current === memories.length - 1) {
+        current = 0;
+      } else {
+        current++;
+      }
+    } else {
+      current = Math.max(0, current - 1);
+    }
+
+    renderMemory(true);
+
+    card.scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+
+    setTimeout(() => {
+      isAnimating = false;
+    }, 750);
+
+  }, 350);
+}
+
+prev.addEventListener("click", () => {
+  if (current > 0) {
+    changeMemory("prev");
+  }
+});
+
+next.addEventListener("click", () => {
+  changeMemory("next");
+});
+
+document.getElementById("openBook").addEventListener("click", () => {
+  if (opened) return;
+
+  opened = true;
+  welcome.style.display = "none";
+  book.classList.add("show");
+
+  renderMemory(true);
+
+  audio.play().then(() => {
+    musicToggle.textContent = "♫ Pause Music";
+  }).catch(() => {
+    musicToggle.textContent = "♫ Play Music";
+  });
+});
+
+musicToggle.addEventListener("click", () => {
+  if (audio.paused) {
+    audio.play().then(() => {
+      musicToggle.textContent = "♫ Pause Music";
+    }).catch(() => {
+      musicToggle.textContent = "♫ Play Music";
+    });
+  } else {
+    audio.pause();
+    musicToggle.textContent = "♫ Play Music";
+  }
+});
+
+/* Falling hearts */
+const heartsContainer = document.getElementById("hearts");
+
+function createHeart() {
+  const heart = document.createElement("span");
+
+  heart.className = "heart";
+  heart.textContent = Math.random() > 0.5 ? "♡" : "♥";
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (12 + Math.random() * 22) + "px";
+  heart.style.animationDuration = (7 + Math.random() * 9) + "s";
+  heart.style.animationDelay = Math.random() * 3 + "s";
+  heart.style.setProperty(
+    "--drift",
+    (Math.random() * 160 - 80) + "px"
+  );
+  heart.style.setProperty(
+    "--spin",
+    (Math.random() * 360 - 180) + "deg"
+  );
+
+  heartsContainer.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 19000);
+}
+
+for (let i = 0; i < 24; i++) {
+  setTimeout(createHeart, i * 350);
+}
+
+setInterval(createHeart, 650);
+
+/* Golden sparkles */
+const sparklesContainer = document.getElementById("sparkles");
+
+function createSparkle() {
+  const sparkle = document.createElement("span");
+
+  sparkle.className = "sparkle";
+  sparkle.textContent = Math.random() > 0.5 ? "✦" : "✧";
+
+  sparkle.style.left = Math.random() * 100 + "vw";
+  sparkle.style.top = Math.random() * 100 + "vh";
+  sparkle.style.fontSize = (7 + Math.random() * 12) + "px";
+  sparkle.style.animationDelay = Math.random() * 4 + "s";
+
+  sparklesContainer.appendChild(sparkle);
+
+  setTimeout(() => {
+    sparkle.remove();
+  }, 5000);
+}
+
+for (let i = 0; i < 35; i++) {
+  createSparkle();
+}
+
+setInterval(createSparkle, 500);
+
+</script>
+</body>
+</html>
