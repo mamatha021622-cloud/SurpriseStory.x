@@ -1,0 +1,620 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday Angel 🦋</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ background:linear-gradient(145deg,#fff8fc,#ffe1ed,#fff5fa);
+ color:#a65379;
+ font-family:Georgia,serif;
+ overflow-x:hidden;
+}
+
+.screen{
+ display:none;
+ min-height:100vh;
+ padding:35px 18px 60px;
+ text-align:center;
+ position:relative;
+ z-index:2;
+}
+
+.screen.active{display:flex;flex-direction:column;
+ align-items:center;justify-content:center}
+
+.content{max-width:650px;width:100%;margin:auto}
+
+h1{
+ color:#c45f8c;
+ font-size:clamp(43px,11vw,75px);
+ font-weight:normal;
+ text-shadow:0 0 15px white;
+}
+
+h2{
+ font-size:clamp(30px,7vw,42px);
+ color:#c26991;
+ font-weight:normal;
+}
+
+p{line-height:1.8}
+
+.subtitle{
+ font-size:19px;
+ font-style:italic;
+}
+
+.kicker{
+ letter-spacing:4px;
+ font:11px Arial,sans-serif;
+ color:#ba7594;
+}
+
+.card{
+ background:#ffffffc9;
+ border:1px solid white;
+ border-radius:25px;
+ padding:25px 20px;
+ box-shadow:0 10px 35px #d77b9d30;
+ margin:22px auto;
+}
+
+button{
+ background:linear-gradient(120deg,#d879a0,#efb2cc);
+ border:1px solid white;
+ border-radius:40px;
+ padding:15px 25px;
+ color:white;
+ font-size:15px;
+ cursor:pointer;
+ margin:10px 5px;
+ box-shadow:0 5px 20px #d879a044;
+}
+
+button:active{transform:scale(.97)}
+
+#magic{
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ overflow:hidden;
+ z-index:20;
+}
+
+.butterfly{
+ position:absolute;
+ width:48px;
+ height:48px;
+ animation:fly linear infinite;
+ filter:drop-shadow(0 0 5px #ff9fcd)
+        drop-shadow(0 0 13px white);
+}
+
+.butterfly svg{
+ width:100%;
+ animation:wing .65s ease-in-out infinite alternate;
+}
+
+@keyframes wing{
+ from{transform:scaleX(.65)}
+ to{transform:scaleX(1)}
+}
+
+@keyframes fly{
+ 0%{transform:translate(-12vw,0) rotate(-15deg)}
+ 25%{transform:translate(25vw,-40px) rotate(15deg)}
+ 50%{transform:translate(55vw,25px) rotate(-10deg)}
+ 75%{transform:translate(85vw,-30px) rotate(12deg)}
+ 100%{transform:translate(115vw,15px) rotate(-15deg)}
+}
+
+.heart{
+ position:absolute;
+ top:-30px;
+ color:transparent;
+ -webkit-text-stroke:1px #e78bb5;
+ font-size:22px;
+ text-shadow:0 0 8px #ffb4d4;
+ animation:fall linear infinite;
+}
+
+@keyframes fall{
+ to{transform:translateY(110vh) rotate(360deg);opacity:.1}
+}
+
+/* PAGE 2 GALLERY */
+
+.photo-frame{
+ background:white;
+ padding:12px 12px 30px;
+ border-radius:10px;
+ box-shadow:0 8px 25px #c77a9633;
+ max-width:440px;
+ margin:20px auto;
+ transform:rotate(-1deg);
+}
+
+.photo-frame img{
+ width:100%;
+ height:420px;
+ object-fit:contain;
+ background:#fff6fa;
+}
+
+.photo-caption{
+ font-style:italic;
+ margin-top:15px;
+}
+
+.controls{
+ display:flex;
+ justify-content:center;
+ gap:15px;
+ flex-wrap:wrap;
+}
+
+/* PAGE 3 */
+
+.letter{
+ text-align:left;
+ font-size:18px;
+ line-height:1.95;
+ white-space:pre-line;
+}
+
+/* PAGE 4 */
+
+.roast{
+ font-size:19px;
+ line-height:2;
+}
+
+/* PAGE 5 */
+
+.final-heart{
+ font-size:55px;
+ animation:pulse 1.5s infinite alternate;
+}
+
+@keyframes pulse{
+ to{transform:scale(1.2);filter:drop-shadow(0 0 15px pink)}
+}
+
+@media(max-width:480px){
+ .photo-frame img{height:330px}
+ .card{padding:20px 16px}
+}
+</style>
+</head>
+
+<body>
+
+<div id="magic"></div>
+
+<audio id="music" loop preload="auto">
+ <source src="Jashn E Bahara Instrumental.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 1: WELCOME -->
+
+<section class="screen active" id="page1">
+
+<div class="content">
+
+ <div class="kicker">A LITTLE MAGIC JUST FOR YOU</div>
+
+ <div style="font-size:40px;margin:20px">✧ 🦋 ✧</div>
+
+ <h1>Happy Birthday</h1>
+
+ <h2>Angel ♡</h2>
+
+ <p class="subtitle">
+ To my favourite Potti Pilla...<br>
+ Someone has prepared a little surprise for you. 💗
+ </p>
+
+ <button onclick="startSurprise()">
+ Open Your Surprise 🦋
+ </button>
+
+ <p style="font-size:13px">
+ Tap to begin your magical journey ✨
+ </p>
+
+</div>
+</section>
+
+
+<!-- PAGE 2: PHOTO SLIDESHOW -->
+
+<section class="screen" id="page2">
+
+<div class="content">
+
+ <div class="kicker">LITTLE MOMENTS, BIG MEMORIES</div>
+
+ <h2>For my beautiful potti pilla♡</h2>
+
+ <p class="subtitle">
+ Every picture has a little story.
+ </p>
+
+ <div class="photo-frame">
+
+  <img id="slide" src="IMG_20261221_153606_215.jpg"
+  alt="Angel's memory">
+
+  <div class="photo-caption" id="caption">
+  A beautiful moment 🦋
+  </div>
+
+ </div>
+
+ <div class="controls">
+
+  <button onclick="previousPhoto()">❮ Previous</button>
+
+  <button onclick="nextPhoto()">Next ❯</button>
+
+ </div>
+
+ <p id="photoCount">1 / 6</p>
+
+ <button onclick="goTo(3)">
+ Continue to your birthday letter 💌
+ </button>
+
+</div>
+</section>
+
+
+<!-- PAGE 3: BIRTHDAY MESSAGE -->
+
+<section class="screen" id="page3">
+
+<div class="content">
+
+ <div class="kicker">A MESSAGE FROM THE HEART</div>
+
+ <h2>For You, Angel 🌷</h2>
+
+ <div class="card letter">
+
+Happy Birthday, my dear Angel! 🎂💗
+
+Happiest birthday to my Potti Pilla! 🥹💕
+
+You are one of those beautiful souls who deserve endless happiness, love and all the little things that make life magical.
+
+I hope this new chapter brings you countless smiles, unforgettable memories, success and everything your heart secretly wishes for.
+
+Never stop being the wonderful person you are. Keep smiling, keep shining and keep chasing your dreams. ✨
+
+No matter how many birthdays pass, I hope life always gives you a thousand reasons to smile.
+
+May your life be as beautiful as butterflies, as sweet as flowers and as magical as your dreams. 🌷🦋
+
+Once again, Happiest Birthday, Angel!
+
+Lots of love to you, Potti Pilla! ❤️
+
+ </div>
+
+ <button onclick="goTo(4)">
+ Wait... One More Thing 😂
+ </button>
+
+</div>
+</section>
+
+
+<!-- PAGE 4: FUNNY ROAST -->
+
+<section class="screen" id="page4">
+
+<div class="content">
+
+ <div style="font-size:45px">😂 🦋 😂</div>
+
+ <div class="kicker">A VERY IMPORTANT ANNOUNCEMENT</div>
+
+ <h1 style="font-size:45px">
+ WAITTT,<br>POTTI PILLA!
+ </h1>
+
+ <p class="subtitle">
+ This page is specially reserved for annoying you! 🤣
+ </p>
+
+ <div class="card roast">
+
+ <h2>Dear Old Lady 😂</h2>
+
+ And excuse me, Potti Pilla! 😂✋
+
+ <br><br>
+
+ Why are you celebrating so happily?
+ Have you forgotten that you're getting OLDER? 😭🤣
+
+ <br><br>
+
+ One more year added to your age,
+ but your childish behaviour is still the same! 😂
+
+ <br><br>
+
+ Please behave like a mature person now…
+ at least for 5 minutes. 😭
+
+ <br><br>
+
+ <b>Wrinkles loading… Maturity not found! 🤣💀</b>
+
+ <br><br>
+
+ Anyway, enjoy your day, old lady! 😂❤️
+
+ Don't forget to take your imaginary birthday retirement seriously!
+
+ <br><br>
+
+ Love you, you annoying little dinosaur! 🦖💕
+
+ </div>
+
+ <button onclick="goTo(5)">
+ Okay, one final surprise! 💗
+ </button>
+
+</div>
+</section>
+
+
+<!-- PAGE 5: FINAL MESSAGE -->
+
+<section class="screen" id="page5">
+
+<div class="content">
+
+ <div class="final-heart">♡</div>
+
+ <div class="kicker">UNTIL THE NEXT BEAUTIFUL MEMORY</div>
+
+ <h1 style="font-size:50px">
+ Happy Birthday
+ </h1>
+
+ <h2>My Forever Angel 🦋</h2>
+
+ <div class="card">
+
+ <p class="subtitle">
+ May your life always be filled with happiness,
+ beautiful surprises, endless laughter
+ and magical moments.
+ </p>
+
+ <p>
+ Keep smiling, keep shining,
+ and never stop being you. 💗
+ </p>
+
+ <div style="font-size:35px">
+ 🦋 ✨ 🌷 ✨ 🦋
+ </div>
+
+ <h2>Lots of Love, Potti Pilla! ❤️</h2>
+
+ </div>
+
+ <button onclick="goTo(1)">
+ Relive Your Surprise ♡
+ </button>
+
+</div>
+</section>
+
+
+<script>
+
+/* MAGICAL OUTLINE BUTTERFLY */
+
+const butterflySVG = `
+<svg viewBox="0 0 100 100"
+xmlns="http://www.w3.org/2000/svg">
+
+<g fill="none"
+stroke="#fff"
+stroke-width="2.3"
+stroke-linecap="round"
+stroke-linejoin="round">
+
+<path d="M50 48
+C34 8 2 10 12 44
+C18 67 38 65 50 52"/>
+
+<path d="M50 48
+C66 8 98 10 88 44
+C82 67 62 65 50 52"/>
+
+<path d="M50 52
+C32 55 30 93 45 83
+C51 78 51 65 50 52"/>
+
+<path d="M50 52
+C68 55 70 93 55 83
+C49 78 49 65 50 52"/>
+
+<path d="M50 15 Q38 0 31 8"/>
+<path d="M50 15 Q62 0 69 8"/>
+
+<path d="M50 42 L50 73"/>
+
+<path d="M30 35 Q38 28 43 43"/>
+<path d="M70 35 Q62 28 57 43"/>
+
+</g>
+
+<g fill="#ffd6ea">
+<circle cx="50" cy="48" r="3"/>
+<circle cx="25" cy="43" r="2"/>
+<circle cx="75" cy="43" r="2"/>
+</g>
+
+</svg>`;
+
+
+/* BUTTERFLIES FLY ON EVERY PAGE */
+
+const magic = document.getElementById("magic");
+
+for(let i=0;i<12;i++){
+
+ const b=document.createElement("div");
+
+ b.className="butterfly";
+ b.innerHTML=butterflySVG;
+
+ b.style.top=(Math.random()*95)+"%";
+
+ b.style.animationDuration=
+ (15+Math.random()*16)+"s";
+
+ b.style.animationDelay=
+ (-Math.random()*25)+"s";
+
+ magic.appendChild(b);
+}
+
+
+/* FALLING OUTLINE HEARTS */
+
+for(let i=0;i<22;i++){
+
+ const h=document.createElement("div");
+
+ h.className="heart";
+ h.innerHTML="♡";
+
+ h.style.left=Math.random()*100+"%";
+
+ h.style.animationDuration=
+ (7+Math.random()*10)+"s";
+
+ h.style.animationDelay=
+ (-Math.random()*15)+"s";
+
+ magic.appendChild(h);
+}
+
+
+/* PAGE NAVIGATION */
+
+function goTo(number){
+
+ document.querySelectorAll(".screen")
+ .forEach(p=>p.classList.remove("active"));
+
+ document.getElementById("page"+number)
+ .classList.add("active");
+
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+
+/* START MUSIC AFTER FIRST TAP */
+
+function startSurprise(){
+
+ const music=document.getElementById("music");
+
+ music.volume=0.65;
+
+ music.play().catch(()=>{
+  alert("Please tap again to start the music.");
+ });
+
+ goTo(2);
+}
+
+
+/* PHOTO SLIDESHOW */
+
+const photos=[
+ "IMG_20261221_153606_215.jpg",
+ "IMG_20261221_153615_516.jpg",
+ "IMG_20261221_153620_711.jpg",
+ "IMG_20261221_153627_712.jpg",
+ "IMG_20261221_153633_213.jpg",
+ "IMG_20261221_153635_359.jpg"
+];
+
+const captions=[
+ "A beautiful moment ♡",
+ "Memories to treasure 🦋",
+ "Our favourite little moments ✨",
+ "A smile worth remembering 🌷",
+ "Forever a special memory 💗",
+ "Keep shining, Angel ♡"
+];
+
+let current=0;
+
+function showPhoto(){
+
+ document.getElementById("slide").src=
+ photos[current];
+
+ document.getElementById("caption").innerText=
+ captions[current];
+
+ document.getElementById("photoCount").innerText=
+ (current+1)+" / "+photos.length;
+}
+
+function nextPhoto(){
+
+ current=(current+1)%photos.length;
+ showPhoto();
+}
+
+function previousPhoto(){
+
+ current=(current-1+photos.length)%photos.length;
+ showPhoto();
+}
+
+/* AUTOMATIC SLIDESHOW */
+
+setInterval(()=>{
+
+ if(document.getElementById("page2")
+ .classList.contains("active")){
+
+  nextPhoto();
+
+ }
+
+},3500);
+
+
+/* PAGE 3, 4 AND 5 */
+
+function openRoast(){
+ goTo(4);
+}
+
+</script>
+
+</body>
+</html>
