@@ -27,10 +27,18 @@ body{
  z-index:2;
 }
 
-.screen.active{display:flex;flex-direction:column;
- align-items:center;justify-content:center}
+.screen.active{
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+}
 
-.content{max-width:650px;width:100%;margin:auto}
+.content{
+ max-width:650px;
+ width:100%;
+ margin:auto;
+}
 
 h1{
  color:#c45f8c;
@@ -79,7 +87,9 @@ button{
  box-shadow:0 5px 20px #d879a044;
 }
 
-button:active{transform:scale(.97)}
+button:active{
+ transform:scale(.97);
+}
 
 #magic{
  position:fixed;
@@ -94,8 +104,9 @@ button:active{transform:scale(.97)}
  width:48px;
  height:48px;
  animation:fly linear infinite;
- filter:drop-shadow(0 0 5px #ff9fcd)
-        drop-shadow(0 0 13px white);
+ filter:
+ drop-shadow(0 0 5px #ff9fcd)
+ drop-shadow(0 0 13px white);
 }
 
 .butterfly svg{
@@ -109,11 +120,24 @@ button:active{transform:scale(.97)}
 }
 
 @keyframes fly{
- 0%{transform:translate(-12vw,0) rotate(-15deg)}
- 25%{transform:translate(25vw,-40px) rotate(15deg)}
- 50%{transform:translate(55vw,25px) rotate(-10deg)}
- 75%{transform:translate(85vw,-30px) rotate(12deg)}
- 100%{transform:translate(115vw,15px) rotate(-15deg)}
+ 0%{
+  transform:translate(-12vw,10vh) rotate(-15deg);
+ }
+ 20%{
+  transform:translate(15vw,-15vh) rotate(15deg);
+ }
+ 40%{
+  transform:translate(40vw,20vh) rotate(-10deg);
+ }
+ 60%{
+  transform:translate(65vw,-20vh) rotate(15deg);
+ }
+ 80%{
+  transform:translate(90vw,15vh) rotate(-12deg);
+ }
+ 100%{
+  transform:translate(115vw,-10vh) rotate(15deg);
+ }
 }
 
 .heart{
@@ -127,7 +151,10 @@ button:active{transform:scale(.97)}
 }
 
 @keyframes fall{
- to{transform:translateY(110vh) rotate(360deg);opacity:.1}
+ to{
+  transform:translateY(110vh) rotate(360deg);
+  opacity:.1;
+ }
 }
 
 /* PAGE 2 GALLERY */
@@ -185,7 +212,10 @@ button:active{transform:scale(.97)}
 }
 
 @keyframes pulse{
- to{transform:scale(1.2);filter:drop-shadow(0 0 15px pink)}
+ to{
+  transform:scale(1.2);
+  filter:drop-shadow(0 0 15px pink);
+ }
 }
 
 @media(max-width:480px){
@@ -250,11 +280,14 @@ button:active{transform:scale(.97)}
 
  <div class="photo-frame">
 
-  <img id="slide" src="IMG_20261221_153606_215.jpg"
-  alt="Angel's memory">
+  <img
+   id="slide"
+   src="IMG_20261221_153606_215.jpg"
+   alt="Angel's memory"
+  >
 
   <div class="photo-caption" id="caption">
-  A beautiful moment 🦋
+   A beautiful moment 🦋
   </div>
 
  </div>
@@ -434,7 +467,7 @@ const butterflySVG = `
 xmlns="http://www.w3.org/2000/svg">
 
 <g fill="none"
-stroke="#fff"
+stroke="#ff9acb"
 stroke-width="2.3"
 stroke-linecap="round"
 stroke-linejoin="round">
@@ -499,6 +532,29 @@ for(let i=0;i<12;i++){
 
 /* FALLING OUTLINE HEARTS */
 
+function createHeart(){
+
+ const h=document.createElement("div");
+
+ h.className="heart";
+ h.innerHTML="♡";
+
+ h.style.left=Math.random()*100+"%";
+
+ h.style.animationDuration=
+ (7+Math.random()*10)+"s";
+
+ h.style.animationDelay="0s";
+
+ magic.appendChild(h);
+
+ setTimeout(()=>{
+  h.remove();
+ },18000);
+}
+
+/* Start with several hearts */
+
 for(let i=0;i<22;i++){
 
  const h=document.createElement("div");
@@ -517,6 +573,10 @@ for(let i=0;i<22;i++){
  magic.appendChild(h);
 }
 
+/* Keep adding new falling hearts */
+
+setInterval(createHeart,700);
+
 
 /* PAGE NAVIGATION */
 
@@ -528,7 +588,10 @@ function goTo(number){
  document.getElementById("page"+number)
  .classList.add("active");
 
- window.scrollTo({top:0,behavior:"smooth"});
+ window.scrollTo({
+  top:0,
+  behavior:"smooth"
+ });
 }
 
 
@@ -540,11 +603,11 @@ function startSurprise(){
 
  music.volume=0.65;
 
- music.play().catch(()=>{
-  alert("Please tap again to start the music.");
- });
-
  goTo(2);
+
+ music.play().catch(()=>{
+  alert("Music couldn't start. Please check your MP3 file and try again.");
+ });
 }
 
 
@@ -572,8 +635,11 @@ let current=0;
 
 function showPhoto(){
 
- document.getElementById("slide").src=
- photos[current];
+ const slide=document.getElementById("slide");
+
+ slide.src=photos[current];
+
+ slide.alt="Angel's memory "+(current+1);
 
  document.getElementById("caption").innerText=
  captions[current];
@@ -582,17 +648,32 @@ function showPhoto(){
  (current+1)+" / "+photos.length;
 }
 
-function nextPhoto(){
-
- current=(current+1)%photos.length;
- showPhoto();
-}
+/* Previous photo */
 
 function previousPhoto(){
 
  current=(current-1+photos.length)%photos.length;
+
  showPhoto();
 }
+
+/* Next photo */
+
+function nextPhoto(){
+
+ current=(current+1)%photos.length;
+
+ showPhoto();
+}
+
+/* Show an error if an image is missing */
+
+document.getElementById("slide").addEventListener("error",function(){
+
+ this.alt="Photo not found. Please check the image filename.";
+
+ this.style.background="#ffe1ed";
+});
 
 /* AUTOMATIC SLIDESHOW */
 
@@ -606,13 +687,6 @@ setInterval(()=>{
  }
 
 },3500);
-
-
-/* PAGE 3, 4 AND 5 */
-
-function openRoast(){
- goTo(4);
-}
 
 </script>
 
