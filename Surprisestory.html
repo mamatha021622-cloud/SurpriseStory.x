@@ -25,9 +25,7 @@
   padding: 0;
 }
 
-html {
-  scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
   font-family: 'Poppins', sans-serif;
@@ -58,8 +56,6 @@ body::before {
   from { opacity: .25; }
   to { opacity: .9; }
 }
-
-/* Floating magical sparks */
 
 .sparkle {
   position: fixed;
@@ -239,9 +235,7 @@ header {
   width: 100%;
 }
 
-.package:hover {
-  transform: translateY(-5px);
-}
+.package:hover { transform: translateY(-5px); }
 
 .package.selected {
   border: 2px solid var(--pink);
@@ -366,9 +360,7 @@ header {
   transition: .2s;
 }
 
-.send-button:hover {
-  transform: translateY(-2px);
-}
+.send-button:hover { transform: translateY(-2px); }
 
 .whatsapp {
   background: #d9f6dc;
@@ -378,6 +370,20 @@ header {
 .instagram {
   background: linear-gradient(100deg, #f5bfd4, #e6c1f5, #f4d6b3);
   color: #452342;
+}
+
+.contact-link {
+  display: block;
+  text-decoration: none;
+  text-align: center;
+  border-radius: 30px;
+  padding: 13px;
+  margin-top: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(232,199,140,.35);
+  color: var(--pink);
 }
 
 .small-note {
@@ -421,7 +427,6 @@ footer strong {
 
 <body>
 
-<!-- Floating sparks -->
 <div class="sparkle one">✧</div>
 <div class="sparkle two">✦</div>
 <div class="sparkle three">✧</div>
@@ -458,27 +463,13 @@ footer strong {
   </div>
 
   <div class="grid">
-    <button class="choice" type="button" onclick="selectOccasion(this,'Anniversary')">
-      <span class="emoji">💍</span><strong>Anniversary</strong>
-    </button>
-    <button class="choice" type="button" onclick="selectOccasion(this,'Memories')">
-      <span class="emoji">📸</span><strong>Memories</strong>
-    </button>
-    <button class="choice" type="button" onclick="selectOccasion(this,'Friendship')">
-      <span class="emoji">🫶</span><strong>Friendship</strong>
-    </button>
-    <button class="choice" type="button" onclick="selectOccasion(this,'Confession')">
-      <span class="emoji">💌</span><strong>Confession</strong>
-    </button>
-    <button class="choice" type="button" onclick="selectOccasion(this,'Birthday')">
-      <span class="emoji">🎂</span><strong>Birthday</strong>
-    </button>
-    <button class="choice" type="button" onclick="selectOccasion(this,'I Miss You')">
-      <span class="emoji">🌙</span><strong>I Miss You</strong>
-    </button>
-    <button class="choice" type="button" onclick="selectOccasion(this,'Sorry Surprise')">
-      <span class="emoji">🕊️</span><strong>Sorry Surprise</strong>
-    </button>
+    <button class="choice" type="button" onclick="selectOccasion(this,'Anniversary')"><span class="emoji">💍</span><strong>Anniversary</strong></button>
+    <button class="choice" type="button" onclick="selectOccasion(this,'Memories')"><span class="emoji">📸</span><strong>Memories</strong></button>
+    <button class="choice" type="button" onclick="selectOccasion(this,'Friendship')"><span class="emoji">🫶</span><strong>Friendship</strong></button>
+    <button class="choice" type="button" onclick="selectOccasion(this,'Confession')"><span class="emoji">💌</span><strong>Confession</strong></button>
+    <button class="choice" type="button" onclick="selectOccasion(this,'Birthday')"><span class="emoji">🎂</span><strong>Birthday</strong></button>
+    <button class="choice" type="button" onclick="selectOccasion(this,'I Miss You')"><span class="emoji">🌙</span><strong>I Miss You</strong></button>
+    <button class="choice" type="button" onclick="selectOccasion(this,'Sorry Surprise')"><span class="emoji">🕊️</span><strong>Sorry Surprise</strong></button>
   </div>
 </section>
 
@@ -490,8 +481,7 @@ footer strong {
 
   <div class="package-grid">
 
-    <button class="package" type="button"
-      onclick="selectPackage(this,'Message + Song',99)">
+    <button class="package" type="button" onclick="selectPackage(this,'Message + Song',99)">
       <h3>Message + Song</h3>
       <div class="price">₹99</div>
       <ul>
@@ -501,8 +491,7 @@ footer strong {
       <div class="select-note">Tap to select this package ✧</div>
     </button>
 
-    <button class="package" type="button"
-      onclick="selectPackage(this,'Message + Photos',149)">
+    <button class="package" type="button" onclick="selectPackage(this,'Message + Photos',149)">
       <h3>Message + Photos</h3>
       <div class="price">₹149</div>
       <ul>
@@ -512,8 +501,7 @@ footer strong {
       <div class="select-note">Tap to select this package ✧</div>
     </button>
 
-    <button class="package" type="button"
-      onclick="selectPackage(this,'Message + Photos + Song',199)">
+    <button class="package" type="button" onclick="selectPackage(this,'Message + Photos + Song',199)">
       <h3>Message + Photos + Song</h3>
       <div class="price">₹199</div>
       <ul>
@@ -551,22 +539,16 @@ footer strong {
     <form id="orderForm" onsubmit="return false;">
 
       <label for="customerName">Your Name *</label>
-      <input id="customerName" type="text"
-        placeholder="Enter your name" required>
+      <input id="customerName" type="text" placeholder="Enter your name" required>
 
       <label for="recipientName">Recipient's Name *</label>
-      <input id="recipientName" type="text"
-        placeholder="Who is this surprise for?" required>
+      <input id="recipientName" type="text" placeholder="Who is this surprise for?" required>
 
-      <label for="personalMessage">
-        Personal Message (Optional)
-      </label>
-      <textarea id="personalMessage"
-        placeholder="Write a special message for them..."></textarea>
+      <label for="personalMessage">Personal Message (Optional)</label>
+      <textarea id="personalMessage" placeholder="Write a special message for them..."></textarea>
 
       <label for="details">Additional Details</label>
-      <textarea id="details"
-        placeholder="Names, dates, song choice, photo instructions or anything else..."></textarea>
+      <textarea id="details" placeholder="Names, dates, song choice, photo instructions or anything else..."></textarea>
 
       <div class="selection-summary" id="summary">
         <strong>Your Selection</strong><br>
@@ -575,24 +557,34 @@ footer strong {
         Price: Not selected
       </div>
 
-      <button class="send-button whatsapp" type="button"
-        onclick="sendWhatsApp()">
+      <button class="send-button whatsapp" type="button" onclick="sendWhatsApp()">
         Send Order through WhatsApp ♡
       </button>
 
-      <button class="send-button instagram" type="button"
-        onclick="sendInstagram()">
+      <button class="send-button instagram" type="button" onclick="sendInstagram()">
         Send Order through Instagram ✧
       </button>
 
       <p class="small-note">
-        Your message will open ready to review.
-        You must press Send in WhatsApp or Instagram yourself.
-        Instagram may require you to paste the copied message.
+        WhatsApp opens with your order message ready to review.
+        Instagram opens your DM; paste the copied message and send it yourself.
       </p>
-
     </form>
   </div>
+
+  <div class="section-title" style="margin-top:35px;">
+    <h2>Stay Connected ♡</h2>
+    <p>Let's create something magical together.</p>
+  </div>
+
+  <a class="contact-link" href="https://wa.me/917032166987" target="_blank" rel="noopener">
+    WhatsApp SurpriseStory ♡
+  </a>
+
+  <a class="contact-link" href="https://www.instagram.com/surprisestory.x/" target="_blank" rel="noopener">
+    Follow us on Instagram ✧
+  </a>
+
 </section>
 
 </main>
@@ -614,6 +606,9 @@ footer strong {
 let selectedOccasion = "";
 let selectedPackage = "";
 let selectedPrice = 0;
+
+const businessNumber = "917032166987";
+const instagramDM = "https://ig.me/m/surprisestory.x";
 
 function selectOccasion(element, occasion) {
   document.querySelectorAll(".choice").forEach(button => {
@@ -637,7 +632,9 @@ function selectPackage(element, packageName, price) {
 }
 
 function updateSummary() {
-  document.getElementById("summary").innerHTML =
+  const summary = document.getElementById("summary");
+
+  summary.innerHTML =
     "<strong>Your Selection</strong><br>" +
     "Occasion: " + (selectedOccasion || "Not selected") + "<br>" +
     "Package: " + (selectedPackage || "Not selected") + "<br>" +
@@ -673,7 +670,6 @@ Customer Name: ${customer}
 Recipient Name: ${recipient}
 
 Occasion: ${selectedOccasion}
-
 Package: ${selectedPackage}
 Price: ₹${selectedPrice}
 
@@ -690,15 +686,6 @@ function sendWhatsApp() {
   const message = getOrderMessage();
   if (!message) return;
 
-  // Add your approved business WhatsApp number here.
-  // Include country code 91, without + or spaces.
-  const businessNumber = "91XXXXXXXXXX";
-
-  if (businessNumber.includes("X")) {
-    alert("The WhatsApp business number has not been set up yet.");
-    return;
-  }
-
   const url = "https://wa.me/" + businessNumber +
     "?text=" + encodeURIComponent(message);
 
@@ -708,8 +695,6 @@ function sendWhatsApp() {
 async function sendInstagram() {
   const message = getOrderMessage();
   if (!message) return;
-
-  const instagramDM = "https://ig.me/m/SurpriSestory.x";
 
   try {
     await navigator.clipboard.writeText(message);
