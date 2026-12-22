@@ -1,0 +1,726 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#160d2b">
+<title>SurpriseStory | A Little Magic for Someone Special</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+
+:root {
+  --night: #160d2b;
+  --purple: #281747;
+  --pink: #f5b8d2;
+  --gold: #e8c78c;
+  --cream: #fff4ec;
+  --muted: #d9c7e8;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background:
+    radial-gradient(ellipse at 15% 10%, #55336d 0%, transparent 35%),
+    radial-gradient(ellipse at 90% 40%, #42234f 0%, transparent 35%),
+    var(--night);
+  color: var(--cream);
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+body::before {
+  content: "✦     ·      ✧       ·       ✦";
+  position: fixed;
+  inset: 0;
+  color: rgba(255,255,255,.13);
+  font-size: 22px;
+  letter-spacing: 24px;
+  line-height: 100px;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  animation: twinkle 5s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: .25; }
+  to { opacity: .9; }
+}
+
+/* Floating magical sparks */
+
+.sparkle {
+  position: fixed;
+  color: #f5c9e4;
+  text-shadow: 0 0 12px #f5b8d2, 0 0 22px #e8c78c;
+  pointer-events: none;
+  z-index: 0;
+  animation: magicalFloat 7s ease-in-out infinite;
+  opacity: .55;
+}
+
+.sparkle.one { top: 15%; left: 8%; }
+.sparkle.two { top: 38%; right: 8%; animation-delay: 2s; }
+.sparkle.three { top: 72%; left: 12%; animation-delay: 3s; }
+.sparkle.four { top: 25%; left: 80%; animation-delay: 1s; }
+.sparkle.five { top: 55%; left: 25%; animation-delay: 2s; }
+.sparkle.six { top: 80%; right: 15%; animation-delay: 3s; }
+.sparkle.seven { top: 45%; left: 50%; animation-delay: 4s; }
+.sparkle.eight { top: 90%; left: 70%; animation-delay: 2.5s; }
+.sparkle.nine { top: 12%; right: 25%; animation-delay: 1.5s; }
+.sparkle.ten { top: 65%; right: 45%; animation-delay: 3.5s; }
+
+@keyframes magicalFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg) scale(.8);
+    opacity: .25;
+  }
+  50% {
+    transform: translateY(-35px) rotate(180deg) scale(1.3);
+    opacity: .9;
+  }
+}
+
+header, main, footer {
+  position: relative;
+  z-index: 1;
+}
+
+header {
+  padding: 24px 18px;
+  text-align: center;
+  border-bottom: 1px solid rgba(232,199,140,.2);
+}
+
+.logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 35px;
+  color: var(--pink);
+  letter-spacing: 2px;
+}
+
+.logo span { color: var(--gold); }
+
+.tagline {
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-top: 5px;
+}
+
+.hero {
+  text-align: center;
+  padding: 75px 20px 60px;
+  max-width: 850px;
+  margin: auto;
+}
+
+.hero-symbol {
+  font-size: 42px;
+  margin-bottom: 16px;
+  color: var(--gold);
+}
+
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(42px, 8vw, 68px);
+  line-height: 1.05;
+  color: var(--pink);
+  font-weight: 600;
+}
+
+.hero p {
+  max-width: 550px;
+  margin: 18px auto 25px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.gold-line {
+  width: 90px;
+  height: 1px;
+  background: var(--gold);
+  margin: 25px auto;
+}
+
+.section {
+  padding: 45px 18px;
+  max-width: 1050px;
+  margin: auto;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.section-title h2 {
+  font-family: 'Cormorant Garamond', serif;
+  color: var(--pink);
+  font-size: 36px;
+}
+
+.section-title p {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 13px;
+}
+
+.choice {
+  border: 1px solid rgba(232,199,140,.3);
+  border-radius: 17px;
+  padding: 19px 10px;
+  text-align: center;
+  background: rgba(255,255,255,.055);
+  color: var(--cream);
+  cursor: pointer;
+  transition: .25s;
+  font-family: inherit;
+  width: 100%;
+}
+
+.choice:hover {
+  transform: translateY(-4px);
+  border-color: var(--gold);
+}
+
+.choice.selected {
+  background: rgba(245,184,210,.17);
+  border: 1.5px solid var(--pink);
+  box-shadow: 0 0 20px rgba(245,184,210,.18);
+}
+
+.emoji {
+  display: block;
+  font-size: 27px;
+  margin-bottom: 10px;
+}
+
+.choice strong {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.package-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 17px;
+}
+
+.package {
+  border: 1px solid rgba(232,199,140,.35);
+  border-radius: 20px;
+  padding: 25px 20px;
+  background: linear-gradient(145deg, rgba(255,255,255,.09), rgba(255,255,255,.025));
+  cursor: pointer;
+  transition: .25s;
+  color: var(--cream);
+  text-align: left;
+  font-family: inherit;
+  width: 100%;
+}
+
+.package:hover {
+  transform: translateY(-5px);
+}
+
+.package.selected {
+  border: 2px solid var(--pink);
+  background: rgba(245,184,210,.13);
+  box-shadow: 0 0 22px rgba(245,184,210,.2);
+}
+
+.package h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 25px;
+  color: var(--pink);
+  margin-bottom: 9px;
+}
+
+.price {
+  font-size: 30px;
+  font-weight: 600;
+  color: var(--gold);
+  margin: 12px 0;
+}
+
+.package ul {
+  list-style: none;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 2.2;
+}
+
+.package li::before {
+  content: "✧ ";
+  color: var(--gold);
+}
+
+.select-note {
+  margin-top: 14px;
+  color: var(--gold);
+  font-size: 11px;
+}
+
+.note {
+  border: 1px solid rgba(232,199,140,.25);
+  background: rgba(255,255,255,.04);
+  border-radius: 16px;
+  padding: 20px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 2;
+  margin-top: 22px;
+}
+
+.note strong { color: var(--pink); }
+
+.order-card {
+  max-width: 650px;
+  margin: auto;
+  padding: 28px 20px;
+  border: 1px solid rgba(232,199,140,.35);
+  border-radius: 22px;
+  background: rgba(255,255,255,.065);
+  box-shadow: 0 10px 40px rgba(0,0,0,.15);
+}
+
+.order-card label {
+  display: block;
+  font-size: 12px;
+  color: var(--pink);
+  margin: 18px 0 8px;
+}
+
+.order-card input,
+.order-card textarea {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid rgba(232,199,140,.3);
+  background: rgba(12,7,25,.55);
+  border-radius: 11px;
+  outline: none;
+  color: white;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.order-card input:focus,
+.order-card textarea:focus {
+  border-color: var(--pink);
+}
+
+.order-card textarea {
+  min-height: 105px;
+  resize: vertical;
+}
+
+.order-card input::placeholder,
+.order-card textarea::placeholder {
+  color: #a99ab7;
+}
+
+.selection-summary {
+  margin-top: 22px;
+  border-radius: 12px;
+  padding: 16px;
+  background: rgba(245,184,210,.09);
+  border: 1px solid rgba(245,184,210,.2);
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 2;
+}
+
+.selection-summary strong { color: var(--gold); }
+
+.send-button {
+  display: block;
+  width: 100%;
+  border: none;
+  border-radius: 30px;
+  padding: 15px;
+  margin-top: 15px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.send-button:hover {
+  transform: translateY(-2px);
+}
+
+.whatsapp {
+  background: #d9f6dc;
+  color: #145b2b;
+}
+
+.instagram {
+  background: linear-gradient(100deg, #f5bfd4, #e6c1f5, #f4d6b3);
+  color: #452342;
+}
+
+.small-note {
+  color: var(--muted);
+  font-size: 10px;
+  text-align: center;
+  line-height: 1.8;
+  margin-top: 15px;
+}
+
+footer {
+  text-align: center;
+  padding: 40px 18px;
+  border-top: 1px solid rgba(232,199,140,.2);
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 2.2;
+}
+
+footer strong {
+  font-family: 'Cormorant Garamond', serif;
+  color: var(--pink);
+  font-size: 23px;
+}
+
+.signature {
+  margin: 18px auto 0;
+  color: var(--pink);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 21px;
+  letter-spacing: 1px;
+}
+
+@media(max-width: 450px) {
+  .hero { padding-top: 55px; }
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .package-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Floating sparks -->
+<div class="sparkle one">✧</div>
+<div class="sparkle two">✦</div>
+<div class="sparkle three">✧</div>
+<div class="sparkle four">✨</div>
+<div class="sparkle five">⋆</div>
+<div class="sparkle six">✦</div>
+<div class="sparkle seven">✧</div>
+<div class="sparkle eight">⋆</div>
+<div class="sparkle nine">✨</div>
+<div class="sparkle ten">✦</div>
+
+<header>
+  <div class="logo">Surprise<span>Story</span> ♡</div>
+  <div class="tagline">A LITTLE MAGIC FOR SOMEONE SPECIAL</div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="hero-symbol">✧ ♡ ✧</div>
+  <h1>Every Story Deserves<br>A Little Magic</h1>
+  <div class="gold-line"></div>
+  <p>
+    Turn your feelings, memories and special moments
+    into a beautiful little surprise.
+    A personalized webpage made with love, just for someone special.
+  </p>
+</section>
+
+<section class="section" id="occasions">
+  <div class="section-title">
+    <h2>Choose Your Occasion</h2>
+    <p>Every beautiful feeling has its own story.</p>
+  </div>
+
+  <div class="grid">
+    <button class="choice" type="button" onclick="selectOccasion(this,'Anniversary')">
+      <span class="emoji">💍</span><strong>Anniversary</strong>
+    </button>
+    <button class="choice" type="button" onclick="selectOccasion(this,'Memories')">
+      <span class="emoji">📸</span><strong>Memories</strong>
+    </button>
+    <button class="choice" type="button" onclick="selectOccasion(this,'Friendship')">
+      <span class="emoji">🫶</span><strong>Friendship</strong>
+    </button>
+    <button class="choice" type="button" onclick="selectOccasion(this,'Confession')">
+      <span class="emoji">💌</span><strong>Confession</strong>
+    </button>
+    <button class="choice" type="button" onclick="selectOccasion(this,'Birthday')">
+      <span class="emoji">🎂</span><strong>Birthday</strong>
+    </button>
+    <button class="choice" type="button" onclick="selectOccasion(this,'I Miss You')">
+      <span class="emoji">🌙</span><strong>I Miss You</strong>
+    </button>
+    <button class="choice" type="button" onclick="selectOccasion(this,'Sorry Surprise')">
+      <span class="emoji">🕊️</span><strong>Sorry Surprise</strong>
+    </button>
+  </div>
+</section>
+
+<section class="section" id="packages">
+  <div class="section-title">
+    <h2>Choose Your Package</h2>
+    <p>Little surprises, made extra special.</p>
+  </div>
+
+  <div class="package-grid">
+
+    <button class="package" type="button"
+      onclick="selectPackage(this,'Message + Song',99)">
+      <h3>Message + Song</h3>
+      <div class="price">₹99</div>
+      <ul>
+        <li>Personalized message</li>
+        <li>One selected song</li>
+      </ul>
+      <div class="select-note">Tap to select this package ✧</div>
+    </button>
+
+    <button class="package" type="button"
+      onclick="selectPackage(this,'Message + Photos',149)">
+      <h3>Message + Photos</h3>
+      <div class="price">₹149</div>
+      <ul>
+        <li>Personalized message</li>
+        <li>Up to 4 personal photos</li>
+      </ul>
+      <div class="select-note">Tap to select this package ✧</div>
+    </button>
+
+    <button class="package" type="button"
+      onclick="selectPackage(this,'Message + Photos + Song',199)">
+      <h3>Message + Photos + Song</h3>
+      <div class="price">₹199</div>
+      <ul>
+        <li>Personalized message</li>
+        <li>Up to 4 personal photos</li>
+        <li>One selected song</li>
+      </ul>
+      <div class="select-note">Tap to select this package ✧</div>
+    </button>
+
+  </div>
+
+  <div class="note">
+    <strong>✨ Additional Customization</strong><br>
+    • Extra photos – additional charge<br>
+    • Extra webpage pages/sections – additional charge<br>
+    • Personal videos – additional charge<br>
+    • Voice recordings – additional charge<br><br>
+    Up to 4 webpage pages/sections are included.
+    Any additional charges will be discussed and approved
+    before confirming your order.
+    <br><br>
+    <strong>Note:</strong> These are digital webpage packages.
+    Printed QR greeting cards are separate.
+  </div>
+</section>
+
+<section class="section" id="order">
+  <div class="section-title">
+    <h2>Create Your Surprise</h2>
+    <p>Tell us a little about your special story. ♡</p>
+  </div>
+
+  <div class="order-card">
+    <form id="orderForm" onsubmit="return false;">
+
+      <label for="customerName">Your Name *</label>
+      <input id="customerName" type="text"
+        placeholder="Enter your name" required>
+
+      <label for="recipientName">Recipient's Name *</label>
+      <input id="recipientName" type="text"
+        placeholder="Who is this surprise for?" required>
+
+      <label for="personalMessage">
+        Personal Message (Optional)
+      </label>
+      <textarea id="personalMessage"
+        placeholder="Write a special message for them..."></textarea>
+
+      <label for="details">Additional Details</label>
+      <textarea id="details"
+        placeholder="Names, dates, song choice, photo instructions or anything else..."></textarea>
+
+      <div class="selection-summary" id="summary">
+        <strong>Your Selection</strong><br>
+        Occasion: Not selected<br>
+        Package: Not selected<br>
+        Price: Not selected
+      </div>
+
+      <button class="send-button whatsapp" type="button"
+        onclick="sendWhatsApp()">
+        Send Order through WhatsApp ♡
+      </button>
+
+      <button class="send-button instagram" type="button"
+        onclick="sendInstagram()">
+        Send Order through Instagram ✧
+      </button>
+
+      <p class="small-note">
+        Your message will open ready to review.
+        You must press Send in WhatsApp or Instagram yourself.
+        Instagram may require you to paste the copied message.
+      </p>
+
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <strong>SurpriseStory ♡</strong><br>
+  Little stories. Beautiful feelings. Magical memories.
+
+  <div style="margin:18px auto;color:#e8c78c;">
+    ✧ ─────── ♡ ─────── ✧
+  </div>
+
+  <div class="signature">
+    Designed with love by Mammu ♡
+  </div>
+</footer>
+
+<script>
+let selectedOccasion = "";
+let selectedPackage = "";
+let selectedPrice = 0;
+
+function selectOccasion(element, occasion) {
+  document.querySelectorAll(".choice").forEach(button => {
+    button.classList.remove("selected");
+  });
+
+  element.classList.add("selected");
+  selectedOccasion = occasion;
+  updateSummary();
+}
+
+function selectPackage(element, packageName, price) {
+  document.querySelectorAll(".package").forEach(button => {
+    button.classList.remove("selected");
+  });
+
+  element.classList.add("selected");
+  selectedPackage = packageName;
+  selectedPrice = price;
+  updateSummary();
+}
+
+function updateSummary() {
+  document.getElementById("summary").innerHTML =
+    "<strong>Your Selection</strong><br>" +
+    "Occasion: " + (selectedOccasion || "Not selected") + "<br>" +
+    "Package: " + (selectedPackage || "Not selected") + "<br>" +
+    "Price: " + (selectedPrice ? "₹" + selectedPrice : "Not selected");
+}
+
+function getOrderMessage() {
+  const customer = document.getElementById("customerName").value.trim();
+  const recipient = document.getElementById("recipientName").value.trim();
+  const personal = document.getElementById("personalMessage").value.trim();
+  const details = document.getElementById("details").value.trim();
+
+  if (!customer || !recipient) {
+    alert("Please enter your name and recipient's name.");
+    return null;
+  }
+
+  if (!selectedOccasion) {
+    alert("Please select an occasion.");
+    return null;
+  }
+
+  if (!selectedPackage) {
+    alert("Please select a package.");
+    return null;
+  }
+
+  return `Hello SurpriseStory! ♡
+
+I would like to place an order.
+
+Customer Name: ${customer}
+Recipient Name: ${recipient}
+
+Occasion: ${selectedOccasion}
+
+Package: ${selectedPackage}
+Price: ₹${selectedPrice}
+
+Personal Message:
+${personal || "Not provided"}
+
+Additional Details:
+${details || "Not provided"}
+
+Please share the next steps. Thank you! ♡`;
+}
+
+function sendWhatsApp() {
+  const message = getOrderMessage();
+  if (!message) return;
+
+  // Add your approved business WhatsApp number here.
+  // Include country code 91, without + or spaces.
+  const businessNumber = "91XXXXXXXXXX";
+
+  if (businessNumber.includes("X")) {
+    alert("The WhatsApp business number has not been set up yet.");
+    return;
+  }
+
+  const url = "https://wa.me/" + businessNumber +
+    "?text=" + encodeURIComponent(message);
+
+  window.open(url, "_blank");
+}
+
+async function sendInstagram() {
+  const message = getOrderMessage();
+  if (!message) return;
+
+  const instagramDM = "https://ig.me/m/SurpriSestory.x";
+
+  try {
+    await navigator.clipboard.writeText(message);
+    alert("Your order message has been copied! Paste it into the Instagram chat.");
+  } catch (error) {
+    alert("Instagram will open. Please copy your order details from the form if needed.");
+  }
+
+  window.open(instagramDM, "_blank");
+}
+</script>
+
+</body>
+</html>
